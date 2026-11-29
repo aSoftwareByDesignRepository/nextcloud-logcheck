@@ -6,6 +6,7 @@ namespace OCA\LogCheck\Tests\Integration;
 
 use OCA\LogCheck\Repair\SchemaTableCatalog;
 use OCA\LogCheck\Repair\UninstallDropTables;
+use OCA\LogCheck\Repair\BackupBeforeUpdate;
 use OCP\IDBConnection;
 use OCP\Migration\IOutput;
 use Test\TestCase;
