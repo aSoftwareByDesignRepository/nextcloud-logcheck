@@ -1,7 +1,9 @@
 (function () {
 	'use strict';
 
-	var DURATIONS = { success: 4000, error: 7000 };
+	// Errors persist until dismissed (design-system §3.10/§13.3): long
+	// business-rule explanations are unreadable inside a fixed timer.
+	var DURATIONS = { success: 4000, warn: 5000, error: 0 };
 
 	function live(id, text) {
 		var el = document.getElementById(id);
@@ -19,6 +21,18 @@
 			document.body.appendChild(c);
 		}
 		return c;
+	}
+
+
+	function armDismiss(el, kind) {
+		if (!DURATIONS[kind]) {
+			return;
+		}
+		el._lckDismissTimer = window.setTimeout(function () {
+			if (el.parentNode) {
+				el.parentNode.removeChild(el);
+			}
+		}, DURATIONS[kind]);
 	}
 
 	/**
@@ -42,11 +56,7 @@
 				if (prev._lckDismissTimer) {
 					window.clearTimeout(prev._lckDismissTimer);
 				}
-				prev._lckDismissTimer = window.setTimeout(function () {
-					if (prev.parentNode) {
-						prev.parentNode.removeChild(prev);
-					}
-				}, DURATIONS[kind]);
+				armDismiss(prev, kind);
 				return;
 			}
 		}
@@ -86,14 +96,20 @@
 		}
 		toast.appendChild(close);
 		container.appendChild(toast);
-		toast._lckDismissTimer = window.setTimeout(function () {
-			if (toast.parentNode) {
-				toast.parentNode.removeChild(toast);
-			}
-		}, DURATIONS[kind]);
+		armDismiss(toast, kind);
 	}
 
 	window.LogCheckToasts = {
+		success: function (message) {
+			show('success', 'lck-live-region', message);
+		},
+		warn: function (message) {
+			show('warn', 'lck-live-region', message);
+		},
+		error: function (message) {
+			show('error', 'lck-alert-region', message);
+		},
+		// Back-compat aliases (contractcheck-era call sites).
 		showSuccess: function (message) {
 			show('success', 'lck-live-region', message);
 		},
