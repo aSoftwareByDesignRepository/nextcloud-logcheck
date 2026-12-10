@@ -27,6 +27,7 @@ use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use OCP\Files\IRootFolder;
 use OCP\IConfig;
 use OCP\IDBConnection;
+use OCA\LogCheck\Repair\VerifyDeployedTree;
 
 class Application extends App implements IBootstrap
 {
@@ -39,6 +40,9 @@ class Application extends App implements IBootstrap
 
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
+			return new VerifyDeployedTree();
+		});
 		$context->registerMiddleware(EntitlementMiddleware::class);
 		$context->registerNotifierService(Notifier::class);
 
@@ -128,6 +132,7 @@ class Application extends App implements IBootstrap
 				$c->get(\OCP\Security\Bruteforce\IThrottler::class),
 				$c->get(\OCP\IGroupManager::class),
 				$c->get(\OCP\IUserSession::class),
+				$c->get(\OCP\L10N\IFactory::class),
 			);
 		});
 

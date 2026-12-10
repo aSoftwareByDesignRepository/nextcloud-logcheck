@@ -113,6 +113,7 @@ Wir verbessern diese App mit Rückmeldungen aus der Praxis. Fehlerberichte, Stol
 			<step>OCA\LogCheck\Repair\EnsureLogCheckSchema</step>
 		</install>
 		<pre-migration>
+			<step>OCA\LogCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\LogCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
 
