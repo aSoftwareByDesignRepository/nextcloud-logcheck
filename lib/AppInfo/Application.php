@@ -92,7 +92,9 @@ class Application extends App implements IBootstrap
 				$c->get(\Psr\Log\LoggerInterface::class),
 			);
 		});
-		$context->registerService(\OCA\LogCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\LogCheck\ConfigTransfer\TransferPendingStore($c->get(IRootFolder::class), $c->get(IConfig::class), 'logcheck'));
+		$context->registerService(\OCA\LogCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\LogCheck\ConfigTransfer\TransferPendingStore($c->get(IRootFolder::class), $c->get(IConfig::class), 'logcheck',
+			$c->get(\Psr\Log\LoggerInterface::class),
+		));
 		$context->registerService(\OCA\LogCheck\ConfigTransfer\TransferReceiptStore::class, fn ($c) => new \OCA\LogCheck\ConfigTransfer\TransferReceiptStore($c->get(IConfig::class), 'logcheck'));
 		$context->registerService(\OCA\LogCheck\ConfigTransfer\TransferService::class, function ($c): \OCA\LogCheck\ConfigTransfer\TransferService {
 			return new \OCA\LogCheck\ConfigTransfer\TransferService(
