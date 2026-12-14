@@ -189,8 +189,8 @@
 }
 
 #content #app-content .lck-form-row .lck-transfer-dropzone:focus-visible {
-	outline: var(--lck-focus, 3px solid var(--color-primary-element));
-	outline-offset: var(--lck-focus-offset, 2px);
+	outline: 3px solid var(--color-primary-element, #0082c9);
+	outline-offset: 2px;
 }
 
 .lck-transfer-dropzone__icon {
