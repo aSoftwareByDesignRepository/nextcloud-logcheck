@@ -1,9 +1,13 @@
 {
     "translations": {
+        "%n rows": "%n Zeilen",
+        "%n settings": "%n Einstellungen",
         "%s%% free": "%s %% frei",
         "(opens in a new tab)": "(öffnet in neuem Tab)",
         "(opens in a new window)": "(öffnet in neuem Fenster)",
         "(unknown — skipped)": "(unbekannt — übersprungen)",
+        "1 row": "1 Zeile",
+        "1 setting": "1 Einstellung",
         "A pre-flight check failed — see the report for details.": "Eine Vorab-Prüfung ist fehlgeschlagen — Details siehe Bericht.",
         "A rotated copy with that name already exists. Try again.": "Eine umbenannte Kopie mit diesem Namen existiert bereits. Bitte erneut versuchen.",
         "A transfer started by %s is already running.": "Ein von %s gestarteter Transfer läuft bereits.",
@@ -58,6 +62,7 @@
         "Choose which apps to watch first. Mute patterns hide noisy lines after that.": "Legen Sie zuerst fest, welche Apps beobachtet werden. Stummschaltmuster blenden danach störende Zeilen aus.",
         "Choose who can manage HealthCheck besides Nextcloud admins.": "Wählen Sie, wer HealthCheck außer Nextcloud-Admins verwalten darf.",
         "Clear saved URL": "Gespeicherte URL löschen",
+        "Click to choose a transfer file": "Zum Auswählen eine Transfer-Datei anklicken",
         "Close navigation menu": "Navigationsmenü schließen",
         "Config changes": "Konfigurationsänderungen",
         "Confirm": "Bestätigen",
@@ -225,6 +230,7 @@
         "Not authorized": "Nicht berechtigt",
         "Not authorized.": "Nicht autorisiert.",
         "Not checked yet": "Noch nicht geprüft",
+        "Not found.": "Nicht gefunden.",
         "Not using HTTPS": "Kein HTTPS",
         "Nothing to copy yet.": "Noch nichts zum Kopieren.",
         "Notifications": "Benachrichtigungen",
@@ -343,9 +349,9 @@
         "Support us": "Unterstützen Sie uns",
         "Switch to the current log first.": "Wechseln Sie zuerst zum aktuellen Protokoll.",
         "System cron is more reliable for alerts and health checks.": "System-Cron ist zuverlässiger für Benachrichtigungen und Gesundheitschecks.",
-        "Test ↔ production copy": "Test ↔ Produktivkopie",
         "Test failed.": "Test fehlgeschlagen.",
         "Test sent.": "Test gesendet.",
+        "Test ↔ production copy": "Test ↔ Produktivkopie",
         "The HTTPS certificate could not be verified. If this server uses a private certificate authority, trust it under Administration settings → Security.": "Das HTTPS-Zertifikat konnte nicht verifiziert werden. Wenn dieser Server eine private Zertifizierungsstelle verwendet, vertrauen Sie dieser unter Administrationseinstellungen → Sicherheit.",
         "The cached update check is older than two weeks.": "Der gespeicherte Update-Check ist älter als zwei Wochen.",
         "The current log is renamed aside. A new empty log is created. Alerts keep working from the new file.": "Das aktuelle Protokoll wird umbenannt. Eine neue leere Datei wird angelegt. Benachrichtigungen laufen weiter mit der neuen Datei.",
@@ -490,14 +496,11 @@
         "kept as-is": "unverändert übernommen",
         "make identical to the file; prod-only rows are deleted": "identisch zur Datei machen; nur-prod-Zeilen werden gelöscht",
         "memory_limit=%s": "memory_limit=%s",
+        "or drag and drop the .nctransfer file here": "oder die .nctransfer-Datei hierher ziehen",
         "removed from the list": "aus der Liste entfernt",
         "set it on this instance": "auf dieser Instanz setzen",
         "undo via snapshot": "per Snapshot rückgängig machen",
-        "will be skipped": "wird übersprungen",
-        "1 setting": "1 Einstellung",
-        "%n settings": "%n Einstellungen",
-        "1 row": "1 Zeile",
-        "%n rows": "%n Zeilen"
+        "will be skipped": "wird übersprungen"
     },
     "pluralForm": "nplurals=2; plural=(n != 1);"
 }

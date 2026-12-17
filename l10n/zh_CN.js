@@ -1,10 +1,14 @@
 OC.L10N.register(
 	"logcheck",
 	{
+	"%n rows" : "%n 行",
+	"%n settings" : "%n 项设置",
 	"%s%% free" : "%s%% 可用",
 	"(opens in a new tab)" : "（在新标签页中打开）",
 	"(opens in a new window)" : "（在新窗口中打开）",
 	"(unknown — skipped)" : "（未知——已跳过）",
+	"1 row" : "1 行",
+	"1 setting" : "1 项设置",
 	"A pre-flight check failed — see the report for details." : "预检查失败——详见报告。",
 	"A rotated copy with that name already exists. Try again." : "已存在同名的轮转副本。请重试。",
 	"A transfer started by %s is already running." : "由 %s 发起的传输已在运行中。",
@@ -59,6 +63,7 @@ OC.L10N.register(
 	"Choose which apps to watch first. Mute patterns hide noisy lines after that." : "先选择要监视的应用。之后可用静默模式隐藏嘈杂行。",
 	"Choose who can manage HealthCheck besides Nextcloud admins." : "选择除 Nextcloud 管理员外谁可以管理 HealthCheck。",
 	"Clear saved URL" : "清除已保存的 URL",
+	"Click to choose a transfer file" : "点击选择传输文件",
 	"Close navigation menu" : "关闭导航菜单",
 	"Config changes" : "配置变更",
 	"Confirm" : "确认",
@@ -226,6 +231,7 @@ OC.L10N.register(
 	"Not authorized" : "未授权",
 	"Not authorized." : "未授权。",
 	"Not checked yet" : "尚未检查",
+	"Not found." : "未找到。",
 	"Not using HTTPS" : "未使用 HTTPS",
 	"Nothing to copy yet." : "暂无可复制内容。",
 	"Notifications" : "通知",
@@ -344,9 +350,9 @@ OC.L10N.register(
 	"Support us" : "支持我们",
 	"Switch to the current log first." : "请先切换到当前日志。",
 	"System cron is more reliable for alerts and health checks." : "系统定时任务对告警和健康检查更可靠。",
-	"Test ↔ production copy" : "测试 ↔ 生产副本",
 	"Test failed." : "测试失败。",
 	"Test sent." : "测试已发送。",
+	"Test ↔ production copy" : "测试 ↔ 生产副本",
 	"The HTTPS certificate could not be verified. If this server uses a private certificate authority, trust it under Administration settings → Security." : "无法验证 HTTPS 证书。如果此服务器使用私有证书颁发机构，请在“管理设置 → 安全”中信任它。",
 	"The cached update check is older than two weeks." : "缓存的更新检查已超过两周。",
 	"The current log is renamed aside. A new empty log is created. Alerts keep working from the new file." : "当前日志已改名移开，并已创建新的空日志。告警会基于新文件继续工作。",
@@ -455,13 +461,10 @@ OC.L10N.register(
 	"kept as-is" : "保持原样",
 	"make identical to the file; prod-only rows are deleted" : "使与文件完全一致；仅存在于生产的行会被删除",
 	"memory_limit=%s" : "memory_limit=%s",
+	"or drag and drop the .nctransfer file here" : "或将 .nctransfer 文件拖放到此处",
 	"removed from the list" : "已从列表移除",
 	"set it on this instance" : "在此实例上设置",
 	"undo via snapshot" : "通过快照撤销",
-	"will be skipped" : "将被跳过",
-	"1 setting" : "1 项设置",
-	"%n settings" : "%n 项设置",
-	"1 row" : "1 行",
-	"%n rows" : "%n 行"
+	"will be skipped" : "将被跳过"
 	}
 );

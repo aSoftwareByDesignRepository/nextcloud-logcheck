@@ -1,10 +1,14 @@
 OC.L10N.register(
 	"logcheck",
 	{
+	"%n rows" : "%n linhas",
+	"%n settings" : "%n configurações",
 	"%s%% free" : "%s %% livre",
 	"(opens in a new tab)" : "(abre em uma nova aba)",
 	"(opens in a new window)" : "(abre em uma nova janela)",
 	"(unknown — skipped)" : "(desconhecido — ignorado)",
+	"1 row" : "1 linha",
+	"1 setting" : "1 configuração",
 	"A pre-flight check failed — see the report for details." : "Uma verificação prévia falhou — consulte o relatório para detalhes.",
 	"A rotated copy with that name already exists. Try again." : "Já existe uma cópia com esse nome. Tente novamente.",
 	"A transfer started by %s is already running." : "Já há uma transferência iniciada por %s em execução.",
@@ -59,6 +63,7 @@ OC.L10N.register(
 	"Choose which apps to watch first. Mute patterns hide noisy lines after that." : "Escolha primeiro quais apps monitorar. Padrões de silêncio ocultam depois as linhas ruidosas.",
 	"Choose who can manage HealthCheck besides Nextcloud admins." : "Escolha quem pode gerenciar o HealthCheck além dos administradores do Nextcloud.",
 	"Clear saved URL" : "Limpar URL salva",
+	"Click to choose a transfer file" : "Clique para escolher um arquivo de transferência",
 	"Close navigation menu" : "Fechar o menu de navegação",
 	"Config changes" : "Alterações de configuração",
 	"Confirm" : "Confirmar",
@@ -226,6 +231,7 @@ OC.L10N.register(
 	"Not authorized" : "Não autorizado",
 	"Not authorized." : "Não autorizado.",
 	"Not checked yet" : "Ainda não verificado",
+	"Not found." : "Não encontrado.",
 	"Not using HTTPS" : "Sem HTTPS",
 	"Nothing to copy yet." : "Nada para copiar ainda.",
 	"Notifications" : "Notificações",
@@ -344,9 +350,9 @@ OC.L10N.register(
 	"Support us" : "Apoie-nos",
 	"Switch to the current log first." : "Mude primeiro para o arquivo de log atual.",
 	"System cron is more reliable for alerts and health checks." : "O cron do sistema é mais confiável para alertas e verificações de saúde.",
-	"Test ↔ production copy" : "Cópia teste ↔ produção",
 	"Test failed." : "Falha no teste.",
 	"Test sent." : "Teste enviado.",
+	"Test ↔ production copy" : "Cópia teste ↔ produção",
 	"The HTTPS certificate could not be verified. If this server uses a private certificate authority, trust it under Administration settings → Security." : "O certificado HTTPS não pôde ser verificado. Se este servidor usa uma autoridade de certificação privada, confie nela em Administração → Segurança.",
 	"The cached update check is older than two weeks." : "A verificação de atualização em cache tem mais de duas semanas.",
 	"The current log is renamed aside. A new empty log is created. Alerts keep working from the new file." : "O log atual é renomeado. Um arquivo vazio é criado. Os alertas continuam no arquivo novo.",
@@ -455,13 +461,10 @@ OC.L10N.register(
 	"kept as-is" : "mantido como está",
 	"make identical to the file; prod-only rows are deleted" : "igualar ao arquivo; as linhas existentes apenas em prod são excluídas",
 	"memory_limit=%s" : "memory_limit=%s",
+	"or drag and drop the .nctransfer file here" : "ou arraste o arquivo .nctransfer para cá",
 	"removed from the list" : "removido da lista",
 	"set it on this instance" : "defini-lo nesta instância",
 	"undo via snapshot" : "desfazer via snapshot",
-	"will be skipped" : "será ignorado",
-	"1 setting" : "1 configuração",
-	"%n settings" : "%n configurações",
-	"1 row" : "1 linha",
-	"%n rows" : "%n linhas"
+	"will be skipped" : "será ignorado"
 	}
 );

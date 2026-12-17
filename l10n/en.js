@@ -1,10 +1,14 @@
 OC.L10N.register(
 	"logcheck",
 	{
+	"%n rows" : "%n rows",
+	"%n settings" : "%n settings",
 	"%s%% free" : "%s%% free",
 	"(opens in a new tab)" : "(opens in a new tab)",
 	"(opens in a new window)" : "(opens in a new window)",
 	"(unknown — skipped)" : "(unknown — skipped)",
+	"1 row" : "1 row",
+	"1 setting" : "1 setting",
 	"A pre-flight check failed — see the report for details." : "A pre-flight check failed — see the report for details.",
 	"A rotated copy with that name already exists. Try again." : "A rotated copy with that name already exists. Try again.",
 	"A transfer started by %s is already running." : "A transfer started by %s is already running.",
@@ -59,6 +63,7 @@ OC.L10N.register(
 	"Choose which apps to watch first. Mute patterns hide noisy lines after that." : "Choose which apps to watch first. Mute patterns hide noisy lines after that.",
 	"Choose who can manage HealthCheck besides Nextcloud admins." : "Choose who can manage HealthCheck besides Nextcloud admins.",
 	"Clear saved URL" : "Clear saved URL",
+	"Click to choose a transfer file" : "Click to choose a transfer file",
 	"Close navigation menu" : "Close navigation menu",
 	"Config changes" : "Config changes",
 	"Confirm" : "Confirm",
@@ -226,6 +231,7 @@ OC.L10N.register(
 	"Not authorized" : "Not authorized",
 	"Not authorized." : "Not authorized.",
 	"Not checked yet" : "Not checked yet",
+	"Not found." : "Not found.",
 	"Not using HTTPS" : "Not using HTTPS",
 	"Nothing to copy yet." : "Nothing to copy yet.",
 	"Notifications" : "Notifications",
@@ -344,9 +350,9 @@ OC.L10N.register(
 	"Support us" : "Support us",
 	"Switch to the current log first." : "Switch to the current log first.",
 	"System cron is more reliable for alerts and health checks." : "System cron is more reliable for alerts and health checks.",
-	"Test ↔ production copy" : "Test ↔ production copy",
 	"Test failed." : "Test failed.",
 	"Test sent." : "Test sent.",
+	"Test ↔ production copy" : "Test ↔ production copy",
 	"The HTTPS certificate could not be verified. If this server uses a private certificate authority, trust it under Administration settings → Security." : "The HTTPS certificate could not be verified. If this server uses a private certificate authority, trust it under Administration settings → Security.",
 	"The cached update check is older than two weeks." : "The cached update check is older than two weeks.",
 	"The current log is renamed aside. A new empty log is created. Alerts keep working from the new file." : "The current log is renamed aside. A new empty log is created. Alerts keep working from the new file.",
@@ -455,13 +461,10 @@ OC.L10N.register(
 	"kept as-is" : "kept as-is",
 	"make identical to the file; prod-only rows are deleted" : "make identical to the file; prod-only rows are deleted",
 	"memory_limit=%s" : "memory_limit=%s",
+	"or drag and drop the .nctransfer file here" : "or drag and drop the .nctransfer file here",
 	"removed from the list" : "removed from the list",
 	"set it on this instance" : "set it on this instance",
 	"undo via snapshot" : "undo via snapshot",
-	"will be skipped" : "will be skipped",
-	"1 setting" : "1 setting",
-	"%n settings" : "%n settings",
-	"1 row" : "1 row",
-	"%n rows" : "%n rows"
+	"will be skipped" : "will be skipped"
 	}
 );

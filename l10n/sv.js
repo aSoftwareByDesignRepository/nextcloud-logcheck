@@ -1,10 +1,14 @@
 OC.L10N.register(
 	"logcheck",
 	{
+	"%n rows" : "%n rader",
+	"%n settings" : "%n inställningar",
 	"%s%% free" : "%s %% ledigt",
 	"(opens in a new tab)" : "(öppnas i en ny flik)",
 	"(opens in a new window)" : "(öppnas i ett nytt fönster)",
 	"(unknown — skipped)" : "(okänd — hoppades över)",
+	"1 row" : "1 rad",
+	"1 setting" : "1 inställning",
 	"A pre-flight check failed — see the report for details." : "En förkontroll misslyckades — se rapporten för detaljer.",
 	"A rotated copy with that name already exists. Try again." : "En omdöpt kopia med det namnet finns redan. Försök igen.",
 	"A transfer started by %s is already running." : "En överföring som startades av %s körs redan.",
@@ -59,6 +63,7 @@ OC.L10N.register(
 	"Choose which apps to watch first. Mute patterns hide noisy lines after that." : "Välj först vilka appar som ska bevakas. Dämplingsmönster döljer sedan brusiga rader.",
 	"Choose who can manage HealthCheck besides Nextcloud admins." : "Välj vem som får hantera HealthCheck utöver Nextcloud-administratörer.",
 	"Clear saved URL" : "Rensa sparad URL",
+	"Click to choose a transfer file" : "Klicka för att välja en transferfil",
 	"Close navigation menu" : "Stäng navigeringsmenyn",
 	"Config changes" : "Konfigurationsändringar",
 	"Confirm" : "Bekräfta",
@@ -226,6 +231,7 @@ OC.L10N.register(
 	"Not authorized" : "Ej behörig",
 	"Not authorized." : "Ej behörig.",
 	"Not checked yet" : "Inte kontrollerad ännu",
+	"Not found." : "Hittades inte.",
 	"Not using HTTPS" : "Använder inte HTTPS",
 	"Nothing to copy yet." : "Inget att kopiera ännu.",
 	"Notifications" : "Aviseringar",
@@ -344,9 +350,9 @@ OC.L10N.register(
 	"Support us" : "Stöd oss",
 	"Switch to the current log first." : "Byt först till den aktuella loggen.",
 	"System cron is more reliable for alerts and health checks." : "Systemcron är mer tillförlitlig för aviseringar och hälsokontroller.",
-	"Test ↔ production copy" : "Test ↔ produktionskopia",
 	"Test failed." : "Testet misslyckades.",
 	"Test sent." : "Test skickat.",
+	"Test ↔ production copy" : "Test ↔ produktionskopia",
 	"The HTTPS certificate could not be verified. If this server uses a private certificate authority, trust it under Administration settings → Security." : "HTTPS-certifikatet kunde inte verifieras. Om servern använder en privat certifikatutfärdare ska du lita på den under Administration → Säkerhet.",
 	"The cached update check is older than two weeks." : "Den cachelagrade uppdateringskontrollen är äldre än två veckor.",
 	"The current log is renamed aside. A new empty log is created. Alerts keep working from the new file." : "Den aktuella loggen byter namn. En ny tom fil skapas. Aviseringar fortsätter på den nya filen.",
@@ -455,13 +461,10 @@ OC.L10N.register(
 	"kept as-is" : "behölls som det var",
 	"make identical to the file; prod-only rows are deleted" : "gör identisk med filen; rader som bara finns i prod raderas",
 	"memory_limit=%s" : "memory_limit=%s",
+	"or drag and drop the .nctransfer file here" : "eller dra och släpp .nctransfer-filen hit",
 	"removed from the list" : "borttagen från listan",
 	"set it on this instance" : "sätt det på den här instansen",
 	"undo via snapshot" : "ångra via ögonblicksbild",
-	"will be skipped" : "kommer att hoppas över",
-	"1 setting" : "1 inställning",
-	"%n settings" : "%n inställningar",
-	"1 row" : "1 rad",
-	"%n rows" : "%n rader"
+	"will be skipped" : "kommer att hoppas över"
 	}
 );

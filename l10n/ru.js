@@ -1,10 +1,14 @@
 OC.L10N.register(
 	"logcheck",
 	{
+	"%n rows" : "%n строк",
+	"%n settings" : "%n настроек",
 	"%s%% free" : "%s%% свободно",
 	"(opens in a new tab)" : "(открывается в новой вкладке)",
 	"(opens in a new window)" : "(открывается в новом окне)",
 	"(unknown — skipped)" : "(неизвестно — пропущено)",
+	"1 row" : "1 строка",
+	"1 setting" : "1 настройка",
 	"A pre-flight check failed — see the report for details." : "Предварительная проверка не пройдена — подробности в отчёте.",
 	"A rotated copy with that name already exists. Try again." : "Копия журнала с таким именем уже существует. Попробуйте ещё раз.",
 	"A transfer started by %s is already running." : "Перенос, запущенный пользователем %s, уже выполняется.",
@@ -59,6 +63,7 @@ OC.L10N.register(
 	"Choose which apps to watch first. Mute patterns hide noisy lines after that." : "Выберите, за какими приложениями следить в первую очередь. Шаблоны заглушения затем скроют шумные строки.",
 	"Choose who can manage HealthCheck besides Nextcloud admins." : "Выберите, кто может управлять HealthCheck помимо администраторов Nextcloud.",
 	"Clear saved URL" : "Очистить сохранённый URL",
+	"Click to choose a transfer file" : "Нажмите, чтобы выбрать файл переноса",
 	"Close navigation menu" : "Закрыть меню навигации",
 	"Config changes" : "Изменения конфигурации",
 	"Confirm" : "Подтвердить",
@@ -226,6 +231,7 @@ OC.L10N.register(
 	"Not authorized" : "Нет доступа",
 	"Not authorized." : "Нет доступа.",
 	"Not checked yet" : "Ещё не проверено",
+	"Not found." : "Не найдено.",
 	"Not using HTTPS" : "HTTPS не используется",
 	"Nothing to copy yet." : "Пока нечего копировать.",
 	"Notifications" : "Уведомления",
@@ -344,9 +350,9 @@ OC.L10N.register(
 	"Support us" : "Поддержать нас",
 	"Switch to the current log first." : "Сначала переключитесь на текущий журнал.",
 	"System cron is more reliable for alerts and health checks." : "Системный cron надёжнее для оповещений и проверок состояния.",
-	"Test ↔ production copy" : "Копия тест ↔ прод",
 	"Test failed." : "Тест не прошёл.",
 	"Test sent." : "Тест отправлен.",
+	"Test ↔ production copy" : "Копия тест ↔ прод",
 	"The HTTPS certificate could not be verified. If this server uses a private certificate authority, trust it under Administration settings → Security." : "Не удалось проверить сертификат HTTPS. Если этот сервер использует частный центр сертификации, добавьте его в доверенные в «Настройки администрирования» → «Безопасность».",
 	"The cached update check is older than two weeks." : "Кэшированная проверка обновлений старше двух недель.",
 	"The current log is renamed aside. A new empty log is created. Alerts keep working from the new file." : "Текущий журнал будет переименован. Создаётся новый пустой журнал. Оповещения продолжат работать по новому файлу.",
@@ -455,13 +461,10 @@ OC.L10N.register(
 	"kept as-is" : "оставлено как есть",
 	"make identical to the file; prod-only rows are deleted" : "сделать идентичным файлу; строки, существующие только на рабочем экземпляре, будут удалены",
 	"memory_limit=%s" : "memory_limit=%s",
+	"or drag and drop the .nctransfer file here" : "или перетащите файл .nctransfer сюда",
 	"removed from the list" : "удалено из списка",
 	"set it on this instance" : "задать на этом экземпляре",
 	"undo via snapshot" : "отменить через снимок",
-	"will be skipped" : "будет пропущено",
-	"1 setting" : "1 настройка",
-	"%n settings" : "%n настроек",
-	"1 row" : "1 строка",
-	"%n rows" : "%n строк"
+	"will be skipped" : "будет пропущено"
 	}
 );

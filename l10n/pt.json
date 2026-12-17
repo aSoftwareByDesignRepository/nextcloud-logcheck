@@ -1,9 +1,13 @@
 {
     "translations": {
+        "%n rows": "%n linhas",
+        "%n settings": "%n definições",
         "%s%% free": "%s %% livre",
         "(opens in a new tab)": "(abre num novo separador)",
         "(opens in a new window)": "(abre numa nova janela)",
         "(unknown — skipped)": "(desconhecido — ignorado)",
+        "1 row": "1 linha",
+        "1 setting": "1 definição",
         "A pre-flight check failed — see the report for details.": "Uma verificação prévia falhou — consulte o relatório para detalhes.",
         "A rotated copy with that name already exists. Try again.": "Já existe uma cópia rodada com esse nome. Tente novamente.",
         "A transfer started by %s is already running.": "Já está em execução uma transferência iniciada por %s.",
@@ -58,6 +62,7 @@
         "Choose which apps to watch first. Mute patterns hide noisy lines after that.": "Escolha primeiro que aplicações monitorizar. Os padrões de silêncio ocultam depois as linhas ruidosas.",
         "Choose who can manage HealthCheck besides Nextcloud admins.": "Escolha quem pode gerir o HealthCheck além dos administradores do Nextcloud.",
         "Clear saved URL": "Limpar URL guardada",
+        "Click to choose a transfer file": "Clique para escolher um ficheiro de transferência",
         "Close navigation menu": "Fechar o menu de navegação",
         "Config changes": "Alterações de configuração",
         "Confirm": "Confirmar",
@@ -225,6 +230,7 @@
         "Not authorized": "Não autorizado",
         "Not authorized.": "Não autorizado.",
         "Not checked yet": "Ainda não verificado",
+        "Not found.": "Não encontrado.",
         "Not using HTTPS": "Sem HTTPS",
         "Nothing to copy yet.": "Ainda nada para copiar.",
         "Notifications": "Notificações",
@@ -343,9 +349,9 @@
         "Support us": "Apoie-nos",
         "Switch to the current log first.": "Mude primeiro para o ficheiro de registo atual.",
         "System cron is more reliable for alerts and health checks.": "O cron do sistema é mais fiável para alertas e verificações de estado.",
-        "Test ↔ production copy": "Cópia teste ↔ produção",
         "Test failed.": "O teste falhou.",
         "Test sent.": "Teste enviado.",
+        "Test ↔ production copy": "Cópia teste ↔ produção",
         "The HTTPS certificate could not be verified. If this server uses a private certificate authority, trust it under Administration settings → Security.": "O certificado HTTPS não pôde ser verificado. Se este servidor usa uma autoridade de certificação privada, confie nela em Administração → Segurança.",
         "The cached update check is older than two weeks.": "A verificação de atualização em cache tem mais de duas semanas.",
         "The current log is renamed aside. A new empty log is created. Alerts keep working from the new file.": "O registo atual é renomeado. Um ficheiro vazio é criado. Os alertas continuam a funcionar a partir do ficheiro novo.",
@@ -490,14 +496,11 @@
         "kept as-is": "mantido como está",
         "make identical to the file; prod-only rows are deleted": "igualar ao ficheiro; as linhas só existentes em prod são eliminadas",
         "memory_limit=%s": "memory_limit=%s",
+        "or drag and drop the .nctransfer file here": "ou arraste e largue o ficheiro .nctransfer aqui",
         "removed from the list": "removido da lista",
         "set it on this instance": "defini-lo nesta instância",
         "undo via snapshot": "anular via instantâneo",
-        "will be skipped": "será ignorado",
-        "1 setting": "1 definição",
-        "%n settings": "%n definições",
-        "1 row": "1 linha",
-        "%n rows": "%n linhas"
+        "will be skipped": "será ignorado"
     },
     "pluralForm": "nplurals=2; plural=(n > 1);"
 }

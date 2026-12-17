@@ -1,10 +1,14 @@
 OC.L10N.register(
 	"logcheck",
 	{
+	"%n rows" : "%n rader",
+	"%n settings" : "%n innstillinger",
 	"%s%% free" : "%s %% ledig",
 	"(opens in a new tab)" : "(åpnes i en ny fane)",
 	"(opens in a new window)" : "(åpnes i et nytt vindu)",
 	"(unknown — skipped)" : "(ukjent — hoppet over)",
+	"1 row" : "1 rad",
+	"1 setting" : "1 innstilling",
 	"A pre-flight check failed — see the report for details." : "En før-sjekk mislyktes — se rapporten for detaljer.",
 	"A rotated copy with that name already exists. Try again." : "En omdøpt kopi med det navnet finnes allerede. Prøv igjen.",
 	"A transfer started by %s is already running." : "En overføring startet av %s kjører allerede.",
@@ -59,6 +63,7 @@ OC.L10N.register(
 	"Choose which apps to watch first. Mute patterns hide noisy lines after that." : "Velg først hvilke apper som skal overvåkes. Dempemønstre skjuler deretter støyende linjer.",
 	"Choose who can manage HealthCheck besides Nextcloud admins." : "Velg hvem som kan administrere HealthCheck i tillegg til Nextcloud-administratorer.",
 	"Clear saved URL" : "Fjern lagret URL",
+	"Click to choose a transfer file" : "Klikk for å velge en overføringsfil",
 	"Close navigation menu" : "Lukk navigasjonsmenyen",
 	"Config changes" : "Konfigurasjonsendringer",
 	"Confirm" : "Bekreft",
@@ -226,6 +231,7 @@ OC.L10N.register(
 	"Not authorized" : "Ikke autorisert",
 	"Not authorized." : "Ikke autorisert.",
 	"Not checked yet" : "Ikke sjekket ennå",
+	"Not found." : "Ikke funnet.",
 	"Not using HTTPS" : "Bruker ikke HTTPS",
 	"Nothing to copy yet." : "Ingenting å kopiere ennå.",
 	"Notifications" : "Varsler",
@@ -344,9 +350,9 @@ OC.L10N.register(
 	"Support us" : "Støtt oss",
 	"Switch to the current log first." : "Bytt først til den gjeldende loggen.",
 	"System cron is more reliable for alerts and health checks." : "System-cron er mer pålitelig for varsler og helsesjekker.",
-	"Test ↔ production copy" : "Test ↔ produksjonskopi",
 	"Test failed." : "Test mislyktes.",
 	"Test sent." : "Test sendt.",
+	"Test ↔ production copy" : "Test ↔ produksjonskopi",
 	"The HTTPS certificate could not be verified. If this server uses a private certificate authority, trust it under Administration settings → Security." : "HTTPS-sertifikatet kunne ikke verifiseres. Hvis serveren bruker en privat sertifikatmyndighet, må du stole på den under Administrasjon → Sikkerhet.",
 	"The cached update check is older than two weeks." : "Den mellomlagrede oppdateringssjekken er eldre enn to uker.",
 	"The current log is renamed aside. A new empty log is created. Alerts keep working from the new file." : "Den gjeldende loggen får nytt navn. En ny tom fil opprettes. Varsler fortsetter på den nye filen.",
@@ -455,13 +461,10 @@ OC.L10N.register(
 	"kept as-is" : "bevart som det var",
 	"make identical to the file; prod-only rows are deleted" : "gjør identisk med filen; rader som bare finnes i prod slettes",
 	"memory_limit=%s" : "memory_limit=%s",
+	"or drag and drop the .nctransfer file here" : "eller dra og slipp .nctransfer-filen hit",
 	"removed from the list" : "fjernet fra listen",
 	"set it on this instance" : "sett det på denne instansen",
 	"undo via snapshot" : "angre via øyeblikksbilde",
-	"will be skipped" : "hoppes over",
-	"1 setting" : "1 innstilling",
-	"%n settings" : "%n innstillinger",
-	"1 row" : "1 rad",
-	"%n rows" : "%n rader"
+	"will be skipped" : "hoppes over"
 	}
 );

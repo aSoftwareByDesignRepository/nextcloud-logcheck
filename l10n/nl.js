@@ -1,10 +1,14 @@
 OC.L10N.register(
 	"logcheck",
 	{
+	"%n rows" : "%n rijen",
+	"%n settings" : "%n instellingen",
 	"%s%% free" : "%s %% vrij",
 	"(opens in a new tab)" : "(opent in een nieuw tabblad)",
 	"(opens in a new window)" : "(opent in een nieuw venster)",
 	"(unknown — skipped)" : "(onbekend — overgeslagen)",
+	"1 row" : "1 rij",
+	"1 setting" : "1 instelling",
 	"A pre-flight check failed — see the report for details." : "Een pre-flightcontrole is mislukt — zie het rapport voor details.",
 	"A rotated copy with that name already exists. Try again." : "Er bestaat al een hernoemde kopie met die naam. Probeer opnieuw.",
 	"A transfer started by %s is already running." : "Er loopt al een door %s gestarte overdracht.",
@@ -59,6 +63,7 @@ OC.L10N.register(
 	"Choose which apps to watch first. Mute patterns hide noisy lines after that." : "Kies eerst welke apps u bewaakt. Demppatronen verbergen daarna storende regels.",
 	"Choose who can manage HealthCheck besides Nextcloud admins." : "Kies wie HealthCheck mag beheren naast Nextcloud-beheerders.",
 	"Clear saved URL" : "Opgeslagen URL wissen",
+	"Click to choose a transfer file" : "Klik om een transferbestand te kiezen",
 	"Close navigation menu" : "Navigatiemenu sluiten",
 	"Config changes" : "Configuratiewijzigingen",
 	"Confirm" : "Bevestigen",
@@ -226,6 +231,7 @@ OC.L10N.register(
 	"Not authorized" : "Niet geautoriseerd",
 	"Not authorized." : "Niet geautoriseerd.",
 	"Not checked yet" : "Nog niet gecontroleerd",
+	"Not found." : "Niet gevonden.",
 	"Not using HTTPS" : "Geen HTTPS",
 	"Nothing to copy yet." : "Nog niets om te kopiëren.",
 	"Notifications" : "Meldingen",
@@ -344,9 +350,9 @@ OC.L10N.register(
 	"Support us" : "Steun ons",
 	"Switch to the current log first." : "Schakel eerst over naar het huidige log.",
 	"System cron is more reliable for alerts and health checks." : "Systeemcron is betrouwbaarder voor alerts en gezondheidscontroles.",
-	"Test ↔ production copy" : "Test ↔ productiekopie",
 	"Test failed." : "Test mislukt.",
 	"Test sent." : "Test verstuurd.",
+	"Test ↔ production copy" : "Test ↔ productiekopie",
 	"The HTTPS certificate could not be verified. If this server uses a private certificate authority, trust it under Administration settings → Security." : "Het HTTPS-certificaat kon niet worden geverifieerd. Als deze server een eigen certificaatautoriteit gebruikt, vertrouw deze dan onder Beheerinstellingen → Beveiliging.",
 	"The cached update check is older than two weeks." : "De gecachte updatecontrole is ouder dan twee weken.",
 	"The current log is renamed aside. A new empty log is created. Alerts keep working from the new file." : "Het huidige log wordt hernoemd. Er wordt een leeg bestand gemaakt. Meldingen gaan door op het nieuwe bestand.",
@@ -455,13 +461,10 @@ OC.L10N.register(
 	"kept as-is" : "ongewijzigd behouden",
 	"make identical to the file; prod-only rows are deleted" : "identiek aan het bestand maken; alleen-prod-rijen worden verwijderd",
 	"memory_limit=%s" : "memory_limit=%s",
+	"or drag and drop the .nctransfer file here" : "of sleep het .nctransfer-bestand hierheen",
 	"removed from the list" : "van de lijst verwijderd",
 	"set it on this instance" : "het op deze instantie instellen",
 	"undo via snapshot" : "ongedaan maken via momentopname",
-	"will be skipped" : "wordt overgeslagen",
-	"1 setting" : "1 instelling",
-	"%n settings" : "%n instellingen",
-	"1 row" : "1 rij",
-	"%n rows" : "%n rijen"
+	"will be skipped" : "wordt overgeslagen"
 	}
 );

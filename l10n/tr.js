@@ -1,10 +1,14 @@
 OC.L10N.register(
 	"logcheck",
 	{
+	"%n rows" : "%n satır",
+	"%n settings" : "%n ayar",
 	"%s%% free" : "%s%% boş",
 	"(opens in a new tab)" : "(yeni sekmede açılır)",
 	"(opens in a new window)" : "(yeni pencerede açılır)",
 	"(unknown — skipped)" : "(bilinmiyor — atlandı)",
+	"1 row" : "1 satır",
+	"1 setting" : "1 ayar",
 	"A pre-flight check failed — see the report for details." : "Ön kontrol başarısız oldu — ayrıntılar için rapora bakın.",
 	"A rotated copy with that name already exists. Try again." : "Bu adda döndürülmüş bir kopya zaten var. Yeniden deneyin.",
 	"A transfer started by %s is already running." : "%s tarafından başlatılan bir aktarım zaten çalışıyor.",
@@ -59,6 +63,7 @@ OC.L10N.register(
 	"Choose which apps to watch first. Mute patterns hide noisy lines after that." : "Önce hangi uygulamaların izleneceğini seçin. Susturma desenleri ardından gürültülü satırları gizler.",
 	"Choose who can manage HealthCheck besides Nextcloud admins." : "Nextcloud yöneticileri dışında HealthCheck'i kimlerin yönetebileceğini seçin.",
 	"Clear saved URL" : "Kayıtlı URL'yi temizle",
+	"Click to choose a transfer file" : "Aktarım dosyası seçmek için tıklayın",
 	"Close navigation menu" : "Gezinme menüsünü kapat",
 	"Config changes" : "Yapılandırma değişiklikleri",
 	"Confirm" : "Onayla",
@@ -226,6 +231,7 @@ OC.L10N.register(
 	"Not authorized" : "Yetkisiz",
 	"Not authorized." : "Yetkiniz yok.",
 	"Not checked yet" : "Henüz denetlenmedi",
+	"Not found." : "Bulunamadı.",
 	"Not using HTTPS" : "HTTPS kullanılmıyor",
 	"Nothing to copy yet." : "Henüz kopyalanacak bir şey yok.",
 	"Notifications" : "Bildirimler",
@@ -344,9 +350,9 @@ OC.L10N.register(
 	"Support us" : "Destek ve biz",
 	"Switch to the current log first." : "Önce geçerli günlüğe geçin.",
 	"System cron is more reliable for alerts and health checks." : "Sistem cron'u uyarılar ve sağlık denetimleri için daha güvenilirdir.",
-	"Test ↔ production copy" : "Test ↔ üretim kopyası",
 	"Test failed." : "Test başarısız oldu.",
 	"Test sent." : "Test gönderildi.",
+	"Test ↔ production copy" : "Test ↔ üretim kopyası",
 	"The HTTPS certificate could not be verified. If this server uses a private certificate authority, trust it under Administration settings → Security." : "HTTPS sertifikası doğrulanamadı. Bu sunucu özel bir sertifika yetkilisi kullanıyorsa Yönetim ayarları → Güvenlik altında ona güvenin.",
 	"The cached update check is older than two weeks." : "Önbelleğe alınan güncelleme denetimi iki haftadan eski.",
 	"The current log is renamed aside. A new empty log is created. Alerts keep working from the new file." : "Geçerli günlük kenara yeniden adlandırılır. Yeni boş bir günlük oluşturulur. Uyarılar yeni dosyadan çalışmaya devam eder.",
@@ -455,13 +461,10 @@ OC.L10N.register(
 	"kept as-is" : "olduğu gibi tutuldu",
 	"make identical to the file; prod-only rows are deleted" : "dosyayla aynı yap; yalnızca üretimde olan satırlar silinir",
 	"memory_limit=%s" : "memory_limit=%s",
+	"or drag and drop the .nctransfer file here" : "veya .nctransfer dosyasını buraya sürükleyip bırakın",
 	"removed from the list" : "listeden kaldırıldı",
 	"set it on this instance" : "bu ortamda ayarla",
 	"undo via snapshot" : "anlık görüntüyle geri al",
-	"will be skipped" : "atlanacak",
-	"1 setting" : "1 ayar",
-	"%n settings" : "%n ayar",
-	"1 row" : "1 satır",
-	"%n rows" : "%n satır"
+	"will be skipped" : "atlanacak"
 	}
 );
