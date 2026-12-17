@@ -5,6 +5,57 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.4.6 - 2026-12-17
+
+### Fixed
+
+- resync self-contained dropzone focus ring
+- VerifyDeployedTree guard update + DI factory arity fix
+- allow occ app:remove in UninstallRepairFlow (pack sync)
+- add missing app-side ApiTrait contract for synced TransferApiController
+- bump nextcloud/ocp stub to v35, drop stale TableCatalog import
+- harden snapshot/restore deletes; test guard raises rotation clamp
+- neutral pan-Spanish + usted register in es catalog
+- synchronize pending translation corrections
+- heal emitted-class + noop-compat gate reds
+- restore color-scheme pins in synced check-shell tokens
+- heal tr/zh catalog cells flagged by quality gate
+- %n in plural form-0 across catalogs; it formal-register consistency
+- re-sync config-transfer pack (donor phpstan-tightening wave); dedup + lint plural-arity roster
+- re-sync config-transfer pack; register n() plural msgids in l10n catalogs
+- heal transfer plural-cluster — sync pack, %n arity, tr single-form
+- retire lazy-plural "(s)" msgids — canonical n() plural pairs
+- re-sync shared pack (dialog scope); test(repair) reflection setAccessible
+- promote mobile sheet override to [open] specificity — pack resync
+
+### Added
+
+- transcreate store descriptions + summaries into 13 locales
+- deployed-tree pre-migration gate
+- declare agentExposure none (suite MCP readiness)
+- add Transfer to sidebar settings nav
+- add Russian (ru) catalog
+
+### Changed
+
+- sync pending worktree changes
+- resync config-transfer
+- commit pending worktree changes
+- resync app-feedback, config-transfer and support-us consumer copies
+- refresh localized app metadata
+- resync config-transfer hidden-input pin
+- resync config-transfer disclosure affordance
+- resync shared engine (apply locks released post-commit, REPLACE wipe in locked window)
+- resync config-transfer dropzone
+- re-sync pack drift (config-transfer/license-page/support-us)
+- update js files
+- add full AGPL-3.0 license text
+- commit pending workspace changes (bulk sync)
+- define --lck-mono + muted-on-tint tokens (check-shell sync)
+- re-sync shared packs (config-transfer, view-components) + l10n catalog regen
+- l10n: formal register + identical-gap cleanup, zh_TW vocabulary flip
+- re-sync config-transfer pack + test-harness fixes
+
 ## 1.4.5 - 2026-11-13
 
 ### Fixed
