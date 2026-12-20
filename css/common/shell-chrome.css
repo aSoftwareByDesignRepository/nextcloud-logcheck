@@ -326,7 +326,7 @@
 	padding-right: max(var(--lck-space-5), env(safe-area-inset-right, 0px));
 	padding-bottom: max(var(--lck-space-7), env(safe-area-inset-bottom, 0px));
 	box-sizing: border-box;
-}
+	flex-shrink: 0;}
 #app-content.lck-app--dashboard .lck-dashboard-alerts .lck-callout {
 	margin: 0;
 }

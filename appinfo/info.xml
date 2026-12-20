@@ -512,7 +512,7 @@ Cette application s’améliore au contact de l’usage réel. Signalez bogues, 
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-logcheck/refs/heads/main/screenshots/appstore/04.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-logcheck/refs/heads/main/screenshots/appstore/05.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-logcheck/refs/heads/main/screenshots/appstore/06.png</screenshot>
-	<version>1.4.6</version>
+	<version>1.4.8</version>
 	<licence>agpl</licence>
 	<author mail="info@software-by-design.de" homepage="https://software-by-design.de">Alexander Mäule</author>
 	<namespace>LogCheck</namespace>
