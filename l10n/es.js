@@ -151,7 +151,7 @@ OC.L10N.register(
 	"HealthCheck only supports file-based logging." : "HealthCheck solo admite registros basados en archivos.",
 	"HealthCheck paused %s alerts after repeated failures. Re-enable & test in Alerts." : "HealthCheck pausó las alertas de %s tras fallos repetidos. Reactívelas y pruébelas en Alertas.",
 	"HealthCheck works on one Nextcloud server that can read its log file. Several servers each with their own log file are not supported." : "HealthCheck funciona en un servidor Nextcloud que pueda leer su archivo de registro. Varios servidores con cada uno su propio archivo no son compatibles.",
-	"Help" : "Ayude",
+	"Help" : "Ayuda",
 	"Help keep HealthCheck free — donations and enterprise contact." : "Ayude a mantener HealthCheck gratuito — donaciones y contacto empresarial.",
 	"Hide" : "Ocultar",
 	"Home" : "Inicio",

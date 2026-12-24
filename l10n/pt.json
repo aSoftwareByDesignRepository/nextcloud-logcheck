@@ -502,5 +502,5 @@
         "undo via snapshot": "anular via instantâneo",
         "will be skipped": "será ignorado"
     },
-    "pluralForm": "nplurals=2; plural=(n > 1);"
+    "pluralForm": "nplurals=2; plural=(n != 1);"
 }
