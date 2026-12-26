@@ -1,7 +1,8 @@
-/* Auto-adapted from arbeitszeitcheck/css/common/page-patterns.css for LogCheck shell parity. Do not invent divergent layout rules here. */
+/* Auto-adapted from arbeitszeitcheck/css/common/page-patterns.css for the Check-family shell. Do not invent divergent layout rules here. */
 /**
  * Shared page layout patterns (stack, grid, filters, empty states).
- * Shell width modifiers live here; #app-content-wrapper.lck-shell in app.css sets base padding.
+ * Shell width modifiers live here; #app-content-wrapper.lck-shell in
+ * shell-chrome.css sets base padding.
  */
 
 /* ── Shell width ───────────────────────────────────────────── */
@@ -18,7 +19,11 @@
 #app-content.lck-app #app-content-wrapper.lck-shell--minimal {
 	max-width: 40rem;
 	margin-inline: auto;
-	padding: var(--lck-space-6) var(--lck-space-5);
+	/* Compact top/sides, but the space-7 bottom + safe-area contract is the
+	   same as the default shell — shrinking it here re-creates the flush
+	   bottom edge the shell padding exists to prevent. */
+	padding: var(--lck-space-6) var(--lck-space-5)
+		max(var(--lck-space-7), env(safe-area-inset-bottom, 0px));
 }
 
 /* ── Page stack (vertical rhythm inside main) ───────────────── */
@@ -31,8 +36,25 @@
 	min-width: 0;
 }
 
-#app-content.lck-app .lck-page-stack > * {
+/* Reset flow-children margins for the stack rhythm — but never while a
+   child renders :modal: a top-layer <dialog> relies on UA/pack
+   margin:auto centering and this reset at higher specificity would pin
+   it to the viewport top-left (native_dialog_margin_reset_uncentered).
+   :not(:modal) keeps the reset for flow children only — a closed dialog
+   is display:none anyway. */
+#app-content.lck-app .lck-page-stack > *:not(:modal) {
 	margin: 0;
+}
+/* Same reset at the card rule's own specificity: shell-chrome carries
+   #content.app-logcheck #app-content .lck-card { margin-top } (two IDs),
+   which outranks the single-ID universal reset above — cards stacked
+   directly in a page-stack then double-space (row-gap + margin-top,
+   atlas-rendered-surface card-sibling-margin, nachweischeck dashboard
+   2026-12-10). */
+#content.app-logcheck #app-content .lck-page-stack > .lck-card,
+#content.app-logcheck #app-content .lck-page-stack > .lck-section,
+#content.app-logcheck #app-content .lck-page-stack > .lck-filter-panel {
+	margin-top: 0;
 }
 
 /* ── Two-column page grid (admin stats, side-by-side cards) ─── */
@@ -57,7 +79,7 @@
 	padding: 0;
 	border: none;
 	border-radius: 0;
-	background: transparent;
+	background-color: transparent;
 	box-shadow: none;
 }
 
@@ -237,6 +259,40 @@
 	align-items: center;
 }
 
+/*
+ * Actions field (Apply + Clear) — §3.6b. The base .lck-filter-field is a
+ * label/control subgrid pair; the actions field has no label, so it leaves
+ * the subgrid and becomes a bottom-aligned button row in the control
+ * track. Buttons keep touch height, shrink to content on desktop and
+ * stack full-width on narrow screens.
+ */
+#app-content.lck-app .lck-filter-field--actions {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: var(--lck-space-2, 0.5rem);
+	align-items: flex-end;
+	justify-content: flex-end;
+	grid-row: span 2;
+}
+
+#app-content.lck-app .lck-filter-field--actions > .lck-btn,
+#app-content.lck-app .lck-filter-field--actions > .button {
+	flex: 0 0 auto;
+	min-height: 44px;
+}
+
+@media (max-width: 768.98px) {
+	#app-content.lck-app .lck-filter-field--actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	#app-content.lck-app .lck-filter-field--actions > * {
+		width: 100%;
+	}
+}
+
 #app-content.lck-app .lck-filter-field--wide,
 #app-content.lck-app .lck-filter-field--full,
 #app-content.lck-app .lck-filter-grid > .lck-choice-group {
@@ -328,7 +384,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: var(--lck-space-3);
-	background: transparent;
+	background-color: transparent;
 }
 
 #app-content.lck-app .lck-filter-panel__form .lck-fieldset > .lck-fieldset__legend {
@@ -394,6 +450,21 @@
 	line-height: var(--lck-line-base);
 }
 
+/* Error variant: danger-tinted panel so a failed load never reads as empty data. */
+#app-content.lck-app .lck-empty-state--error {
+	color: var(--lck-text);
+	border: 1px solid var(--lck-border-strong, var(--color-border-maxcontrast));
+	border-left: 4px solid var(--lck-danger-fill, var(--color-element-error, var(--color-error)));
+	border-radius: var(--lck-radius-md, 12px);
+	background: var(--lck-bg-soft, var(--color-background-dark));
+	align-items: flex-start;
+	text-align: left;
+}
+
+#app-content.lck-app .lck-empty-state--error .lck-empty-state__text {
+	max-width: none;
+}
+
 #app-content.lck-app .lck-loading {
 	display: flex;
 	align-items: center;
@@ -411,10 +482,10 @@
 	border: 2px solid var(--lck-border);
 	border-top-color: var(--color-primary-element);
 	border-radius: 50%;
-	animation: dc-spin 0.8s linear infinite;
+	animation: lck-spin 0.8s linear infinite;
 }
 
-@keyframes dc-spin {
+@keyframes lck-spin {
 	to {
 		transform: rotate(360deg);
 	}
@@ -471,62 +542,101 @@
 	scroll-padding-inline-end: var(--lck-space-4, 1rem);
 }
 
+#app-content.lck-app .lck-card .table-container,
+#app-content.lck-app .lck-card .table-responsive,
+#app-content.lck-app .lck-card .lck-table-wrap,
+#app-content.lck-app .section .table-container,
+#app-content.lck-app .section .table-responsive,
+#app-content.lck-app .section .lck-table-wrap,
+.lck-dialog .table-container,
+.lck-dialog .table-responsive,
+.lck-dialog .lck-table-wrap,
 #app-content.lck-app .lck-card__body > .table-container,
 #app-content.lck-app .lck-card__body > .table-responsive,
 #app-content.lck-app .lck-card__body > .lck-table-wrap {
 	margin-block: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+/* Sole content of the card: sit flush under the header, no inner inset. */
+#app-content.lck-app .lck-card__body:has(> .table-container:only-child),
+#app-content.lck-app .lck-card__body:has(> .table-responsive:only-child),
+#app-content.lck-app .lck-card__body:has(> .lck-table-wrap:only-child) {
+	padding: 0;
+	gap: 0;
 }
 
 #app-content.lck-app .table-container .table,
 #app-content.lck-app .table-container .grid-table,
 #app-content.lck-app .table-container .logcheck-table,
+#app-content.lck-app .table-container .lck-table,
 #app-content.lck-app .table-container .report-table,
 #app-content.lck-app .table-responsive .table,
 #app-content.lck-app .table-responsive .grid-table,
 #app-content.lck-app .lck-table-wrap .table,
-#app-content.lck-app .lck-table-wrap .grid-table {
+#app-content.lck-app .lck-table-wrap .grid-table,
+#app-content.lck-app .lck-table-wrap .lck-table {
 	margin-bottom: 0;
 	width: 100%;
 	table-layout: auto;
 }
 
-/* Desktop: fill available width; scroll horizontally only when columns need more space */
-@media (min-width: 769px) {
-	#app-content.lck-app .table-container .table:not(.lck-table--matrix),
-	#app-content.lck-app .table-container .grid-table:not(.lck-table--matrix),
-	#app-content.lck-app .table-container .logcheck-table:not(.lck-table--matrix),
-	#app-content.lck-app .table-responsive .table:not(.lck-table--matrix),
-	#app-content.lck-app .table-responsive .grid-table:not(.lck-table--matrix),
-	#app-content.lck-app .lck-table-wrap .table:not(.lck-table--matrix),
-	#app-content.lck-app .lck-table-wrap .grid-table:not(.lck-table--matrix) {
-		width: 100%;
-		min-width: max-content;
-	}
-}
+/* Desktop: tables fill the wrap and free-text cells reflow (white-space:
+   normal below) — a min-width:max-content floor froze every wrapped table at
+   intrinsic width, pushing the actions column behind horizontal scroll at
+   rest (cardless_form_table_hidden_mobile; row actions must paint without
+   sideways scrolling). The wrap's overflow-x:auto stays as the last-resort
+   fallback when summed column min-contents genuinely exceed the card. */
 
 /* Legacy alias tables keep NC core's td { white-space: nowrap } — give
    their cells an explicit wrap path so long values never clip at the
-   screen edge (WCAG 1.4.10 reflow; the farm's table_actions_fit gate). */
+   screen edge (WCAG 1.4.10 reflow; the farm's table_actions_fit gate).
+   overflow-wrap:anywhere additionally lowers the min-content floor of
+   unbreakable tokens (SKUs, EANs, URLs) — header cells get the same wrap
+   path so a 'Scan code'-style label cannot pin its column to full width
+   while the data underneath is already wrapping (measured: items table
+   712→690 on th wrap, →686 wrap-fit once anywhere joins). */
 #app-content.lck-app .grid-table td,
 #app-content.lck-app .lck-table td,
-#app-content.lck-app .logcheck-table td,
-#app-content.lck-app .report-table td,
 .lck-pub .lck-table td {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+#app-content.lck-app .grid-table th,
+#app-content.lck-app .lck-table th,
+.lck-pub .lck-table th {
 	white-space: normal;
 }
 
-#app-content.lck-app .table thead th,
-#app-content.lck-app .grid-table thead th,
-#app-content.lck-app .lck-table thead th {
+#app-content.lck-app .table:not(.lck-table--matrix) thead,
+#app-content.lck-app .grid-table:not(.lck-table--matrix) thead,
+#app-content.lck-app .lck-table:not(.lck-table--matrix) thead,
+.lck-dialog .table thead {
+	background: transparent;
+}
+
+/* §3.7: header cells use the card surface — never a dark band. */
+#app-content.lck-app .table:not(.lck-table--matrix) thead th,
+#app-content.lck-app .grid-table:not(.lck-table--matrix) thead th,
+#app-content.lck-app .lck-table:not(.lck-table--matrix) thead th,
+.lck-dialog .table thead th {
 	position: sticky;
 	top: 0;
-	z-index: 1;
-	background-color: var(--logcheck-color-table-header-background, var(--color-background-dark));
-	box-shadow: 0 1px 0 var(--logcheck-color-table-border, var(--color-border));
+	z-index: 3;
+	background-color: var(--lck-bg-card, var(--color-main-background));
+	color: var(--lck-muted, var(--color-text-maxcontrast));
+	font-weight: 600;
+	font-size: var(--lck-fs-sm, 0.875rem);
+	box-shadow: none;
+	border-bottom: 1px solid var(--lck-border, var(--color-border));
 }
 
 #app-content.lck-app .table tbody tr:focus-within,
-#app-content.lck-app .grid-table tbody tr:focus-within {
+#app-content.lck-app .grid-table tbody tr:focus-within,
+#app-content.lck-app .lck-table tbody tr:focus-within {
 	outline: 2px solid var(--color-primary-element);
 	outline-offset: -2px;
 }
@@ -535,6 +645,8 @@
 #app-content.lck-app .table td.lck-table-loading,
 #app-content.lck-app .grid-table td.lck-table-empty,
 #app-content.lck-app .grid-table td.lck-table-loading,
+#app-content.lck-app .lck-table td.lck-table-empty,
+#app-content.lck-app .lck-table td.lck-table-loading,
 #app-content.lck-app .table td.text-center:not(:only-child),
 #app-content.lck-app .grid-table td.text-center:not(:only-child) {
 	text-align: center;
@@ -544,12 +656,14 @@
 }
 
 #app-content.lck-app .table td .lck-empty-state,
-#app-content.lck-app .grid-table td .lck-empty-state {
+#app-content.lck-app .grid-table td .lck-empty-state,
+#app-content.lck-app .lck-table td .lck-empty-state {
 	padding: var(--lck-space-5, 1.25rem) var(--lck-space-3, 0.75rem);
 }
 
 #app-content.lck-app .table .lck-table-actions,
 #app-content.lck-app .grid-table .lck-table-actions,
+#app-content.lck-app .lck-table .lck-table-actions,
 #app-content.lck-app .table .admin-holidays__row-actions {
 	display: flex;
 	flex-wrap: wrap;
@@ -558,7 +672,12 @@
 	justify-content: flex-end;
 }
 
-/* Actions column: never shrink below button labels (avoid width:1% clipping) */
+/* Actions column alignment. Width lives in the two media blocks below:
+   below 769px the column sizes to the button labels; from 769px it
+   collapses and the buttons cover the inline end of the hovered or
+   focused row. That cover is the layout. Do not put min-width:max-content
+   back on these cells at desktop — it reserves a column and the release
+   check treats that as a regression. */
 #app-content.lck-app .table th.lck-table-actions-col,
 #app-content.lck-app .table th.actions-col,
 #app-content.lck-app .table td.actions-cell,
@@ -568,14 +687,36 @@
 #app-content.lck-app .table td.layer-card__history-actions,
 #app-content.lck-app .grid-table th.lck-table-actions-col,
 #app-content.lck-app .grid-table td.actions-cell,
-#app-content.lck-app .grid-table td.lck-table-actions-col {
+#app-content.lck-app .grid-table td.lck-table-actions-col,
+#app-content.lck-app .lck-table th.lck-table-actions-col,
+#app-content.lck-app .lck-table td.actions-cell,
+#app-content.lck-app .lck-table td.lck-table-actions-col {
 	text-align: right;
 	vertical-align: middle;
 	white-space: nowrap;
-	width: auto;
-	min-width: max-content;
-	max-width: none;
 	overflow: visible;
+}
+
+/* Narrow tables: size the actions column to the button labels.
+   From 769px the column collapses — see the wide-table block below. */
+@media (max-width: 768.98px) {
+	#app-content.lck-app .table th.lck-table-actions-col,
+	#app-content.lck-app .table th.actions-col,
+	#app-content.lck-app .table td.actions-cell,
+	#app-content.lck-app .table td.lck-table-actions-col,
+	#app-content.lck-app .table td.admin-ot-audit__actions,
+	#app-content.lck-app .table td.admin-tariff-rules__row-actions,
+	#app-content.lck-app .table td.layer-card__history-actions,
+	#app-content.lck-app .grid-table th.lck-table-actions-col,
+	#app-content.lck-app .grid-table td.actions-cell,
+	#app-content.lck-app .grid-table td.lck-table-actions-col,
+	#app-content.lck-app .lck-table th.lck-table-actions-col,
+	#app-content.lck-app .lck-table td.actions-cell,
+	#app-content.lck-app .lck-table td.lck-table-actions-col {
+		width: auto;
+		min-width: max-content;
+		max-width: none;
+	}
 }
 
 #app-content.lck-app .table td.actions-cell,
@@ -584,17 +725,173 @@
 #app-content.lck-app .table td.admin-tariff-rules__row-actions,
 #app-content.lck-app .table td.layer-card__history-actions,
 #app-content.lck-app .grid-table td.actions-cell,
-#app-content.lck-app .grid-table td.lck-table-actions-col {
+#app-content.lck-app .grid-table td.lck-table-actions-col,
+#app-content.lck-app .lck-table td.actions-cell,
+#app-content.lck-app .lck-table td.lck-table-actions-col {
 	display: table-cell;
 }
 
 #app-content.lck-app .table td.lck-table-actions-col .btn,
 #app-content.lck-app .table td.actions-cell .btn,
 #app-content.lck-app .table .lck-table-actions .btn,
+#app-content.lck-app .table .lck-table-actions .lck-btn,
 #app-content.lck-app .grid-table td.actions-cell .btn,
-#app-content.lck-app .grid-table .lck-table-actions .btn {
+#app-content.lck-app .grid-table .lck-table-actions .btn,
+#app-content.lck-app .lck-table .lck-table-actions .btn,
+#app-content.lck-app .lck-table .lck-table-actions .lck-btn {
 	flex-shrink: 0;
 	white-space: nowrap;
+}
+
+/*
+ * Wide tables: the actions column must not widen the table or sit on top of
+ * the data while you scroll. On hover, focus, or a touch screen the buttons
+ * do cover the inline end of that row — that overlap is intentional.
+ * The header text stays in the accessibility tree
+ * and is clipped by the zero-width cell. Buttons stay in the tab order
+ * (never display:none). A pointer reveals them on the row; keyboard focus
+ * does too. Escape adds .lck-row-actions-dismissed until the pointer
+ * re-enters or focus returns to an action. Touch (hover: none) keeps the
+ * cluster visible, pinned to the inline end, so it is tappable without a
+ * sideways scroll. Dialogs live on document.body, so .lck-dialog is included.
+ */
+@media (min-width: 769px) {
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) th.lck-table-actions-col,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) th.actions-col,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table th.lck-table-actions-col {
+		width: 0;
+		min-width: 0;
+		max-width: 0;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		position: static;
+		box-shadow: none;
+		background: transparent;
+	}
+
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.actions-cell,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.lck-table-actions-col,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.admin-ot-audit__actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.admin-tariff-rules__row-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.layer-card__history-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table td.actions-cell,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table td.lck-table-actions-col {
+		position: sticky;
+		inset-inline-end: 0;
+		width: 0;
+		min-width: 0;
+		max-width: none;
+		padding: 0;
+		overflow: visible;
+		background: transparent;
+		box-shadow: none;
+		z-index: 2;
+	}
+
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.actions-cell > .lck-row-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table td.actions-cell > .lck-row-actions,
+	:is(#app-content.lck-app, .lck-dialog) .lck-table td.actions-cell > .lck-row-actions {
+		width: 0;
+		min-width: 0;
+		overflow: visible;
+	}
+
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.actions-cell .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.lck-table-actions-col .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.admin-ot-audit__actions .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.admin-tariff-rules__row-actions .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.layer-card__history-actions .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table td.actions-cell .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table td.lck-table-actions-col .lck-table-actions {
+		position: absolute;
+		inset-inline-end: 0;
+		top: 0;
+		bottom: 0;
+		transform: none;
+		z-index: 2;
+		display: flex;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		align-items: center;
+		justify-content: flex-end;
+		gap: var(--lck-space-2, 0.5rem);
+		margin: 0;
+		max-width: none;
+		padding-block: 0;
+		padding-inline: 1.25rem var(--lck-space-3, 0.75rem);
+		overflow: hidden;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		background-color: var(--lck-bg-card, var(--color-main-background));
+		background-image: linear-gradient(
+			to inline-end,
+			transparent,
+			var(--lck-bg-card, var(--color-main-background)) 1rem
+		);
+	}
+
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.actions-cell .lck-table-actions > .btn,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.actions-cell .lck-table-actions > .lck-btn,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.actions-cell .lck-table-actions > a,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table td.actions-cell .lck-table-actions > .btn,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table td.actions-cell .lck-table-actions > .lck-btn,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table td.actions-cell .lck-table-actions > a {
+		flex: 0 0 auto;
+		width: auto;
+		max-width: none;
+		white-space: nowrap;
+	}
+}
+
+@media (min-width: 769px) and (hover: hover) {
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.actions-cell .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.lck-table-actions-col .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.admin-ot-audit__actions .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.admin-tariff-rules__row-actions .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.layer-card__history-actions .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table td.actions-cell .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table td.lck-table-actions-col .lck-table-actions {
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.12s linear;
+	}
+
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) tbody tr:hover td.actions-cell .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) tbody tr:hover td.lck-table-actions-col .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) tbody tr:focus-within td.actions-cell .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) tbody tr:focus-within td.lck-table-actions-col .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table tbody tr:hover td.actions-cell .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table tbody tr:hover td.lck-table-actions-col .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table tbody tr:focus-within td.actions-cell .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table tbody tr:focus-within td.lck-table-actions-col .lck-table-actions {
+		opacity: 1;
+		pointer-events: auto;
+		background-color: var(--color-background-hover, var(--lck-bg-card, var(--color-main-background)));
+		background-image: linear-gradient(
+			to inline-end,
+			transparent,
+			var(--color-background-hover, var(--lck-bg-card, var(--color-main-background))) 1rem
+		);
+	}
+
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) tbody tr.lck-row-actions-dismissed td.actions-cell .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) tbody tr.lck-row-actions-dismissed td.lck-table-actions-col .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table tbody tr.lck-row-actions-dismissed td.actions-cell .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table tbody tr.lck-row-actions-dismissed td.lck-table-actions-col .lck-table-actions {
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+
+@media (min-width: 769px) and (hover: hover) and (prefers-reduced-motion: reduce) {
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.actions-cell .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) :is(.table, .lck-table) td.lck-table-actions-col .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table td.actions-cell .lck-table-actions,
+	:is(#app-content.lck-app, .lck-dialog) .grid-table td.lck-table-actions-col .lck-table-actions {
+		transition: none;
+	}
 }
 
 /* Truncated text columns — do not steal space from actions */
@@ -651,7 +948,8 @@
 		min-width: 36rem;
 	}
 
-	#app-content.lck-app .table .lck-table-actions {
+	#app-content.lck-app .table .lck-table-actions,
+	#app-content.lck-app .lck-table .lck-table-actions {
 		justify-content: flex-start;
 	}
 
@@ -699,15 +997,18 @@
 
 	#app-content.lck-app .table.lck-table--responsive tbody td {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		align-items: baseline;
-		gap: var(--lck-space-4, 1rem);
+		gap: var(--lck-space-2, 0.5rem) var(--lck-space-4, 1rem);
 		padding: var(--lck-space-2, 0.5rem) 0;
 		border-bottom: 1px solid var(--lck-border, var(--color-border));
 		text-align: right;
 		max-width: none;
+		min-width: 0;
 		overflow: visible;
 		white-space: normal;
+		overflow-wrap: break-word;
 		text-overflow: clip;
 	}
 
@@ -718,10 +1019,28 @@
 
 	#app-content.lck-app .table.lck-table--responsive tbody td::before {
 		content: attr(data-label);
-		flex: 0 0 auto;
+		flex: 0 1 8rem;
+		min-width: 5rem;
 		text-align: left;
 		font-weight: 600;
 		color: var(--lck-muted, var(--color-text-maxcontrast));
+	}
+
+	#app-content.lck-app .table.lck-table--responsive tbody td > * {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	#app-content.lck-app .table.lck-table--responsive tbody td:not(.actions-cell):not(.lck-table-actions-col) a {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	#app-content.lck-app .table.lck-table--responsive tbody td .lck-badge {
+		flex: 0 1 auto;
+		min-width: min-content;
+		white-space: normal;
+		overflow-wrap: break-word;
 	}
 
 	#app-content.lck-app .table.lck-table--responsive tbody td.description-cell,
