@@ -132,7 +132,7 @@ final class AccessService
 			if (!$this->userManager->userExists($uid)) {
 				throw new ValidationException(
 					'Unknown user.',
-					['access.app_admins' => 'Unknown user'],
+					['access.app_admins' => 'Unknown user.'],
 					'LCK_VALIDATION'
 				);
 			}

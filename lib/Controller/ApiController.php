@@ -102,6 +102,23 @@ class ApiController extends Controller
 		return $this->l10n->t($msgid);
 	}
 
+	/**
+	 * ValidationException carries msgids, not rendered prose. Translate the
+	 * per-field values here so the UI can bind localized inline errors without
+	 * making services depend on the request locale.
+	 *
+	 * @param array<string, string> $fieldErrors
+	 * @return array<string, string>
+	 */
+	private function localizedFieldErrors(array $fieldErrors): array
+	{
+		$localized = [];
+		foreach ($fieldErrors as $field => $msgid) {
+			$localized[$field] = $this->tSafe($msgid);
+		}
+		return $localized;
+	}
+
 	#[NoAdminRequired]
 	public function getStatus(): JSONResponse
 	{
@@ -135,14 +152,14 @@ class ApiController extends Controller
 				'settings' => $this->settingsService->toUiDto()['settings'],
 			]);
 		} catch (ConflictException $e) {
-			return new JSONResponse(['error' => 'LCK_CONFLICT', 'message' => $e->getMessage()], Http::STATUS_CONFLICT);
+			return new JSONResponse(['error' => 'LCK_CONFLICT', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_CONFLICT);
 		} catch (ForbiddenException $e) {
-			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $e->getMessage()], Http::STATUS_FORBIDDEN);
+			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_FORBIDDEN);
 		} catch (ValidationException $e) {
 			return new JSONResponse([
 				'error' => $e->getErrorCode(),
-				'message' => $e->getMessage(),
-				'fields' => $e->getFieldErrors(),
+				'message' => $this->tSafe($e->getMessage()),
+				'fields' => $this->localizedFieldErrors($e->getFieldErrors()),
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		}
 	}
@@ -263,17 +280,17 @@ class ApiController extends Controller
 				'status' => $this->localizedStatus(),
 			]);
 		} catch (UnsupportedBackendException $e) {
-			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_BAD_REQUEST);
 		} catch (ConflictException $e) {
-			return new JSONResponse(['error' => 'LCK_CONFLICT', 'message' => $e->getMessage()], Http::STATUS_CONFLICT);
+			return new JSONResponse(['error' => 'LCK_CONFLICT', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_CONFLICT);
 		} catch (ValidationException $e) {
 			return new JSONResponse([
 				'error' => $e->getErrorCode(),
-				'message' => $e->getMessage(),
-				'fields' => $e->getFieldErrors(),
+				'message' => $this->tSafe($e->getMessage()),
+				'fields' => $this->localizedFieldErrors($e->getFieldErrors()),
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		} catch (ForbiddenException $e) {
-			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $e->getMessage()], Http::STATUS_FORBIDDEN);
+			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_FORBIDDEN);
 		} catch (\Throwable $e) {
 			$code = $this->classifyOutboundFailure($e);
 			return new JSONResponse([
@@ -347,7 +364,7 @@ class ApiController extends Controller
 			$this->auditService->log($uid, 'channel_tested', ['channel' => $channel]);
 			return new JSONResponse(['ok' => true]);
 		} catch (ValidationException $e) {
-			return new JSONResponse(['error' => $e->getErrorCode(), 'message' => $e->getMessage()], Http::STATUS_UNPROCESSABLE_ENTITY);
+			return new JSONResponse(['error' => $e->getErrorCode(), 'message' => $this->tSafe($e->getMessage())], Http::STATUS_UNPROCESSABLE_ENTITY);
 		} catch (\Throwable $e) {
 			$this->channelStateStore->recordFailure($channel, $e->getMessage());
 			$code = $this->classifyOutboundFailure($e);
@@ -383,7 +400,7 @@ class ApiController extends Controller
 		} catch (ValidationException $e) {
 			return new JSONResponse([
 				'error' => $e->getErrorCode(),
-				'message' => $e->getMessage(),
+				'message' => $this->tSafe($e->getMessage()),
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		}
 	}
@@ -440,7 +457,7 @@ class ApiController extends Controller
 			return new JSONResponse([
 				'error' => $e->getErrorCode(),
 				'message' => $this->tSafe($e->getMessage()),
-				'fields' => $e->getFieldErrors(),
+				'fields' => $this->localizedFieldErrors($e->getFieldErrors()),
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		} catch (ForbiddenException $e) {
 			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $this->tSafe('Not authorized.')], Http::STATUS_FORBIDDEN);
@@ -456,12 +473,12 @@ class ApiController extends Controller
 			$this->consumeRate($uid, 'log-files:', self::LOG_READ_RATE_SECONDS);
 			return new JSONResponse($this->logFileService->listFiles());
 		} catch (UnsupportedBackendException $e) {
-			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_BAD_REQUEST);
 		} catch (ValidationException $e) {
 			return new JSONResponse([
 				'error' => $e->getErrorCode(),
 				'message' => $this->tSafe($e->getMessage()),
-				'fields' => $e->getFieldErrors(),
+				'fields' => $this->localizedFieldErrors($e->getFieldErrors()),
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		} catch (ForbiddenException $e) {
 			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $this->tSafe('Not authorized.')], Http::STATUS_FORBIDDEN);
@@ -482,12 +499,12 @@ class ApiController extends Controller
 			$viewerMinLevel = LogLineLevel::clampViewerMinLevel((int)$this->request->getParam('viewer_min_level', 0));
 			return new JSONResponse($this->logFileService->readTail($maxBytes, $maxLines, $fileId, $viewerMinLevel));
 		} catch (UnsupportedBackendException $e) {
-			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_BAD_REQUEST);
 		} catch (ValidationException $e) {
 			return new JSONResponse([
 				'error' => $e->getErrorCode(),
 				'message' => $this->tSafe($e->getMessage()),
-				'fields' => $e->getFieldErrors(),
+				'fields' => $this->localizedFieldErrors($e->getFieldErrors()),
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		} catch (ForbiddenException $e) {
 			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $this->tSafe('Not authorized.')], Http::STATUS_FORBIDDEN);
@@ -510,12 +527,12 @@ class ApiController extends Controller
 			$viewerMinLevel = LogLineLevel::clampViewerMinLevel((int)$this->request->getParam('viewer_min_level', 0));
 			return new JSONResponse($this->logFileService->readBefore($before, $maxBytes, $maxLines, $fileId, $viewerMinLevel));
 		} catch (UnsupportedBackendException $e) {
-			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_BAD_REQUEST);
 		} catch (ValidationException $e) {
 			return new JSONResponse([
 				'error' => $e->getErrorCode(),
 				'message' => $this->tSafe($e->getMessage()),
-				'fields' => $e->getFieldErrors(),
+				'fields' => $this->localizedFieldErrors($e->getFieldErrors()),
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		} catch (ForbiddenException $e) {
 			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $this->tSafe('Not authorized.')], Http::STATUS_FORBIDDEN);
@@ -543,12 +560,12 @@ class ApiController extends Controller
 			$response->addHeader('Content-Length', (string)$meta['size']);
 			return $response;
 		} catch (UnsupportedBackendException $e) {
-			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_BAD_REQUEST);
 		} catch (ValidationException $e) {
 			return new JSONResponse([
 				'error' => $e->getErrorCode(),
 				'message' => $this->tSafe($e->getMessage()),
-				'fields' => $e->getFieldErrors(),
+				'fields' => $this->localizedFieldErrors($e->getFieldErrors()),
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		} catch (ForbiddenException $e) {
 			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $this->tSafe('Not authorized.')], Http::STATUS_FORBIDDEN);
@@ -573,12 +590,12 @@ class ApiController extends Controller
 			$viewerMinLevel = LogLineLevel::clampViewerMinLevel((int)$this->request->getParam('viewer_min_level', 0));
 			return new JSONResponse($this->logFileService->search($q, $case, $maxMatches, $scanBytes, $fileId, $beforeOffset, $viewerMinLevel));
 		} catch (UnsupportedBackendException $e) {
-			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_BAD_REQUEST);
 		} catch (ValidationException $e) {
 			return new JSONResponse([
 				'error' => $e->getErrorCode(),
 				'message' => $this->tSafe($e->getMessage()),
-				'fields' => $e->getFieldErrors(),
+				'fields' => $this->localizedFieldErrors($e->getFieldErrors()),
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		} catch (ForbiddenException $e) {
 			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $this->tSafe('Not authorized.')], Http::STATUS_FORBIDDEN);
@@ -597,13 +614,13 @@ class ApiController extends Controller
 			$result = $this->logFileService->startFresh($uid, $confirm);
 			return new JSONResponse($result);
 		} catch (UnsupportedBackendException $e) {
-			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_BAD_REQUEST);
 		} catch (ValidationException $e) {
 			$status = $e->getErrorCode() === 'LCK_BUSY' ? Http::STATUS_CONFLICT : Http::STATUS_UNPROCESSABLE_ENTITY;
 			return new JSONResponse([
 				'error' => $e->getErrorCode(),
 				'message' => $this->tSafe($e->getMessage()),
-				'fields' => $e->getFieldErrors(),
+				'fields' => $this->localizedFieldErrors($e->getFieldErrors()),
 			], $status);
 		} catch (ForbiddenException $e) {
 			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $this->tSafe('Not authorized.')], Http::STATUS_FORBIDDEN);
@@ -622,13 +639,13 @@ class ApiController extends Controller
 			$result = $this->logFileService->deleteLog($uid, $confirm);
 			return new JSONResponse($result);
 		} catch (UnsupportedBackendException $e) {
-			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_BAD_REQUEST);
 		} catch (ValidationException $e) {
 			$status = $e->getErrorCode() === 'LCK_BUSY' ? Http::STATUS_CONFLICT : Http::STATUS_UNPROCESSABLE_ENTITY;
 			return new JSONResponse([
 				'error' => $e->getErrorCode(),
 				'message' => $this->tSafe($e->getMessage()),
-				'fields' => $e->getFieldErrors(),
+				'fields' => $this->localizedFieldErrors($e->getFieldErrors()),
 			], $status);
 		} catch (ForbiddenException $e) {
 			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $this->tSafe('Not authorized.')], Http::STATUS_FORBIDDEN);
@@ -648,12 +665,12 @@ class ApiController extends Controller
 			$result = $this->logFileService->deleteCopy($uid, $confirm, $file);
 			return new JSONResponse($result);
 		} catch (UnsupportedBackendException $e) {
-			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+			return new JSONResponse(['error' => 'LCK_UNSUPPORTED_BACKEND', 'message' => $this->tSafe($e->getMessage())], Http::STATUS_BAD_REQUEST);
 		} catch (ValidationException $e) {
 			return new JSONResponse([
 				'error' => $e->getErrorCode(),
 				'message' => $this->tSafe($e->getMessage()),
-				'fields' => $e->getFieldErrors(),
+				'fields' => $this->localizedFieldErrors($e->getFieldErrors()),
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		} catch (ForbiddenException $e) {
 			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $this->tSafe('Not authorized.')], Http::STATUS_FORBIDDEN);

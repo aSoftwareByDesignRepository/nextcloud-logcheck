@@ -15,6 +15,7 @@ use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Middleware;
 use OCP\AppFramework\Http\Response;
+use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IURLGenerator;
 use OCP\IUserSession;
@@ -28,6 +29,7 @@ final class EntitlementMiddleware extends Middleware
 		private readonly IURLGenerator $urlGenerator,
 		private readonly IRequest $request,
 		private readonly LoggerInterface $logger,
+		private readonly IL10N $l10n,
 	) {
 	}
 
@@ -55,14 +57,14 @@ final class EntitlementMiddleware extends Middleware
 					'exception' => $exception,
 				]);
 				return new JSONResponse(
-					['error' => 'LCK_INTERNAL', 'message' => 'Unexpected server error.'],
+					['error' => 'LCK_INTERNAL', 'message' => $this->l10n->t('Unexpected server error.')],
 					Http::STATUS_INTERNAL_SERVER_ERROR,
 				);
 			}
 			throw $exception;
 		}
 		if ($isApi) {
-			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => 'Not authorized.'], Http::STATUS_FORBIDDEN);
+			return new JSONResponse(['error' => 'LCK_FORBIDDEN', 'message' => $this->l10n->t('Not authorized.')], Http::STATUS_FORBIDDEN);
 		}
 		// beforeController throws before PageController::registerAssets() runs —
 		// without the shell styles the denied page renders completely unstyled.

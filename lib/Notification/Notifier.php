@@ -45,7 +45,7 @@ final class Notifier implements INotifier
 	public function prepare(INotification $notification, string $languageCode): INotification
 	{
 		if ($notification->getApp() !== Application::APP_ID) {
-			throw new UnknownNotificationException('Notification not from HealthCheck');
+			throw new UnknownNotificationException('Notification not from HealthCheck'); // l10n-ok — internal INotifier control flow, not rendered prose.
 		}
 
 		$l = $this->l10nFactory->get(
@@ -58,7 +58,7 @@ final class Notifier implements INotifier
 		$linkRoute = match ($subject) {
 			'channel_disabled' => $this->prepareChannelDisabled($notification, $l, $params),
 			'alert' => $this->prepareAlert($notification, $l, $params),
-			default => throw new UnknownNotificationException('Unknown HealthCheck notification subject'),
+			default => throw new UnknownNotificationException('Unknown HealthCheck notification subject'), // l10n-ok — internal INotifier control flow, not rendered prose.
 		};
 
 		$notification->setIcon($this->absoluteAppIconUrl());

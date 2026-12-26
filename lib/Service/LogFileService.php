@@ -645,7 +645,7 @@ final class LogFileService
 					throw new ValidationException('Cannot delete the log file. Check permissions.');
 				}
 				if (!@unlink($path)) {
-					throw new ValidationException('Could not delete the log file. Check permissions.');
+					throw new ValidationException('Cannot delete the log file. Check permissions.');
 				}
 			}
 			$this->cursorStore->upsert([

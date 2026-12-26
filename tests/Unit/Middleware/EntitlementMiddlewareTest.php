@@ -12,6 +12,7 @@ use OCA\LogCheck\Service\AccessService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\TemplateResponse;
+use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IURLGenerator;
 use OCP\IUser;
@@ -24,7 +25,7 @@ use Psr\Log\LoggerInterface;
  */
 class EntitlementMiddlewareTest extends TestCase
 {
-	private function middleware(AccessService $access, ?IUser $user, string $pathInfo = '/apps/logcheck/api/status', ?LoggerInterface $logger = null): EntitlementMiddleware
+	private function middleware(AccessService $access, ?IUser $user, string $pathInfo = '/apps/logcheck/api/status', ?LoggerInterface $logger = null, ?IL10N $l10n = null): EntitlementMiddleware
 	{
 		$session = $this->createMock(IUserSession::class);
 		$session->method('getUser')->willReturn($user);
@@ -32,7 +33,20 @@ class EntitlementMiddlewareTest extends TestCase
 		$request->method('getPathInfo')->willReturn($pathInfo);
 		$url = $this->createMock(IURLGenerator::class);
 		$url->method('linkToRoute')->willReturn('/apps/files/');
-		return new EntitlementMiddleware($session, $access, $url, $request, $logger ?? $this->createMock(LoggerInterface::class));
+		if ($l10n === null) {
+			$l10n = $this->createMock(IL10N::class);
+			$l10n->method('t')->willReturnCallback(static fn (string $text): string => $text);
+		}
+		return new EntitlementMiddleware($session, $access, $url, $request, $logger ?? $this->createMock(LoggerInterface::class), $l10n);
+	}
+
+	private function germanCatalogL10n(): IL10N
+	{
+		/** @var array{translations: array<string, string>} $catalog */
+		$catalog = json_decode((string)file_get_contents(__DIR__ . '/../../../l10n/de.json'), true, 512, JSON_THROW_ON_ERROR);
+		$l10n = $this->createMock(IL10N::class);
+		$l10n->method('t')->willReturnCallback(static fn (string $text): string => $catalog['translations'][$text] ?? $text);
+		return $l10n;
 	}
 
 	public function testUnauthenticatedApiThrowsForbidden(): void
@@ -115,6 +129,25 @@ class EntitlementMiddlewareTest extends TestCase
 		self::assertInstanceOf(JSONResponse::class, $res);
 		self::assertSame(500, $res->getStatus());
 		self::assertSame('LCK_INTERNAL', $res->getData()['error']);
+	}
+
+
+	public function testApiForbiddenMessageUsesRequestLocaleCatalog(): void
+	{
+		$access = $this->createMock(AccessService::class);
+		$api = $this->createMock(ApiController::class);
+		$mw = $this->middleware($access, null, '/apps/logcheck/api/status', null, $this->germanCatalogL10n());
+		$res = $mw->afterException($api, 'getStatus', new ForbiddenException('Not authorized.'));
+		self::assertSame('Nicht autorisiert.', $res->getData()['message']);
+	}
+
+	public function testApiInternalErrorMessageUsesRequestLocaleCatalog(): void
+	{
+		$access = $this->createMock(AccessService::class);
+		$api = $this->createMock(ApiController::class);
+		$mw = $this->middleware($access, null, '/apps/logcheck/api/status', null, $this->germanCatalogL10n());
+		$res = $mw->afterException($api, 'getStatus', new \RuntimeException('db gone'));
+		self::assertSame('Unerwarteter Serverfehler.', $res->getData()['message']);
 	}
 
 	public function testAfterExceptionRethrowsUnexpectedPageFailure(): void

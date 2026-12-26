@@ -354,7 +354,7 @@ final class TransferHooks implements ConfigTransferHooks
 	{
 		foreach (array_keys($doc) as $name) {
 			if (!in_array((string)$name, self::CHANNEL_NAMES, true)) {
-				throw new ValidationException('Unknown channel.', ['channels' => 'Unknown channel.'], 'LCK_UNKNOWN_CHANNEL');
+				throw new ValidationException('Unknown channel', ['channels' => 'Unknown channel'], 'LCK_UNKNOWN_CHANNEL');
 			}
 		}
 		$curChannels = is_array($current['channels'] ?? null) ? $current['channels'] : [];
