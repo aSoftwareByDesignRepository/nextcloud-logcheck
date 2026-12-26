@@ -1,0 +1,223 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$container of static method OCA\\LogCheck\\Support\\NavGate\:\:register\(\) expects OCP\\AppFramework\\IAppContainer, Psr\\Container\\ContainerInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Parameter \#1 \$messages of method Symfony\\Component\\Console\\Output\\OutputInterface\:\:writeln\(\) expects iterable\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Command/RunCommand.php
+
+		-
+			message: '#^Parameter \#1 \$messages of method Symfony\\Component\\Console\\Output\\OutputInterface\:\:writeln\(\) expects iterable\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Command/StatusCommand.php
+
+		-
+			message: '#^Call to method getTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Call to method hasTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Method OCA\\LogCheck\\ConfigTransfer\\TransferService\:\:planRow\(\) has parameter \$bundleTables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Property OCA\\LogCheck\\ConfigTransfer\\TransferService\:\:\$schemaCache has unknown class Doctrine\\DBAL\\Schema\\Schema as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Offset ''channels'' on array\{state\: string, label\: non\-empty\-string, watch_enabled\: bool, backend_supported\: bool, topology_ok\: bool, log_type\: string, last_check_at\: int\|null, stale\: bool, \.\.\.\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$haystack of function str_starts_with expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Middleware/EntitlementMiddleware.php
+
+		-
+			message: '#^Parameter \#1 \$routeName of method OCP\\IURLGenerator\:\:linkToRouteAbsolute\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Notification/Notifier.php
+
+		-
+			message: '#^Method OCA\\LogCheck\\Service\\AccumulatorStore\:\:isEmpty\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AccumulatorStore.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: lib/Service/Channel/EmailChannel.php
+
+		-
+			message: '#^Method OCA\\LogCheck\\Service\\FingerprintService\:\:fingerprint\(\) has parameter \$message with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/FingerprintService.php
+
+		-
+			message: '#^Method OCA\\LogCheck\\Service\\FingerprintService\:\:normalize\(\) has parameter \$message with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/FingerprintService.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/Health/LogHealthProbe.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: lib/Service/LeaseService.php
+
+		-
+			message: '#^Method OCA\\LogCheck\\Service\\LogFileService\:\:listFiles\(\) should return array\{live\: string, files\: list\<array\{id\: string, name\: string, role\: ''archive''\|''live''\|''rotated'', is_live\: bool, size\: int, mtime\: int\|null, readable\: bool, exists\: bool\}\>\} but returns array\{live\: string, files\: array\{array\{id\: string, name\: string, role\: string, is_live\: bool, size\: int, mtime\: int\|null, readable\: bool, exists\: bool\}\}\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/LogFileService.php
+
+		-
+			message: '#^Method OCA\\LogCheck\\Service\\LogFileService\:\:listFiles\(\) should return array\{live\: string, files\: list\<array\{id\: string, name\: string, role\: ''archive''\|''live''\|''rotated'', is_live\: bool, size\: int, mtime\: int\|null, readable\: bool, exists\: bool\}\>\} but returns array\{live\: string, files\: non\-empty\-list\<array\{id\: string, name\: string, role\: string, is_live\: bool, size\: int, mtime\: int\|null, readable\: bool, exists\: bool\}\>\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/LogFileService.php
+
+		-
+			message: '#^Access to undefined constant OCA\\LogCheck\\Service\\OutboundMailRateLimitService\:\:BUDGET_RETENTION_SECONDS\.$#'
+			identifier: classConstant.notFound
+			count: 1
+			path: lib/Service/OutboundMailRateLimitService.php
+
+		-
+			message: '#^Access to undefined constant OCA\\LogCheck\\Service\\OutboundMailRateLimitService\:\:EVENT_RETENTION_SECONDS\.$#'
+			identifier: classConstant.notFound
+			count: 1
+			path: lib/Service/OutboundMailRateLimitService.php
+
+		-
+			message: '#^Comparison operation "\<" between 0\|1 and 2 is always true\.$#'
+			identifier: smaller.alwaysTrue
+			count: 1
+			path: lib/Service/OutboundMailRateLimitService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: lib/Service/OutboundMailRateLimitService.php
+
+		-
+			message: '#^Method OCA\\LogCheck\\Service\\SafeHttpClient\:\:assertSuccess\(\) has parameter \$result with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SafeHttpClient.php
+
+		-
+			message: '#^Method OCA\\LogCheck\\Service\\SafeHttpClient\:\:postJson\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SafeHttpClient.php
+
+		-
+			message: '#^Parameter \#2 \$options of function curl_setopt_array expects array\{19913\: bool, 42\: bool, 13\: int, 78\: int, 52\: bool, 68\: int, 181\: int, 182\: int, \.\.\.\}, array\{19913\: true, 42\: false, 13\: int, 78\: int, 52\: false, 68\: 0, 181\: 2, 182\: 0, \.\.\.\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/SafeHttpClient.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, 65535\> and 65535 is always false\.$#'
+			identifier: greater.alwaysFalse
+			count: 1
+			path: lib/Service/SettingsService.php
+
+		-
+			message: '#^Method OCA\\LogCheck\\Service\\SettingsService\:\:normalizeProbeTargetIp\(\) should return string but returns string\|false\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/SettingsService.php
+
+		-
+			message: '#^Cannot access offset 1 on array\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: lib/Service/SsrfGuard.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, 65535\> and 65535 is always false\.$#'
+			identifier: greater.alwaysFalse
+			count: 1
+			path: lib/Service/SsrfGuard.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments string, array\{\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\LogCheck\\Service\\UpgradeBackupService\:\:copyFolderTree\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\LogCheck\\Service\\UpgradeBackupService\:\:restoreAppDataFolders\(\) returns void but does not have any side effects\.$#'
+			identifier: void.pure
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: lib/Service/WatchRunner.php
