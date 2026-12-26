@@ -116,6 +116,7 @@
         "Email": "E-mail",
         "Email could not be sent. Check mail settings.": "Não foi possível enviar o e-mail. Verifique as configurações de e-mail.",
         "Email is best-effort — no reply SLA. Need booked help? Use Support & us.": "E-mail é best-effort — sem SLA de resposta. Precisa de ajuda contratada? Use a página «Apoie-nos».",
+        "Email was not sent because the outgoing mail limit was reached. Try again later.": "O e-mail não foi enviado porque o limite de envio de e-mails foi atingido. Tente novamente mais tarde.",
         "Email, Slack, webhook": "E-mail, Slack, webhook",
         "Encryption passphrase": "Senha longa de criptografia",
         "Enter something to search for.": "Digite algo para pesquisar.",

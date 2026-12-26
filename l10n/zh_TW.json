@@ -117,6 +117,7 @@
         "Email": "郵件",
         "Email could not be sent. Check mail settings.": "郵件傳送失敗。請檢查郵件設定。",
         "Email is best-effort — no reply SLA. Need booked help? Use Support & us.": "郵件為盡力回覆——無回覆時限承諾。需要預約幫助？請使用“支援與我們聯絡”。",
+        "Email was not sent because the outgoing mail limit was reached. Try again later.": "由於達到外寄郵件上限，郵件未傳送。請稍後重試。",
         "Email, Slack, webhook": "郵件、Slack、webhook",
         "Encryption passphrase": "加密口令",
         "Enter something to search for.": "請輸入要搜尋的內容。",

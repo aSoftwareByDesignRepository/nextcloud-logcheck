@@ -116,6 +116,7 @@
         "Email": "E-posta",
         "Email could not be sent. Check mail settings.": "E-posta gönderilemedi. Posta ayarlarını denetleyin.",
         "Email is best-effort — no reply SLA. Need booked help? Use Support & us.": "E-posta imkân ölçüsünde yanıtlanır — yanıt SLA'sı yok. Randevulu yardım mı gerekiyor? Destek ve biz sayfasını kullanın.",
+        "Email was not sent because the outgoing mail limit was reached. Try again later.": "Giden e-posta sınırına ulaşıldığı için e-posta gönderilmedi. Daha sonra yeniden deneyin.",
         "Email, Slack, webhook": "E-posta, Slack, webhook",
         "Encryption passphrase": "Şifreleme parolası",
         "Enter something to search for.": "Aramak için bir şey yazın.",

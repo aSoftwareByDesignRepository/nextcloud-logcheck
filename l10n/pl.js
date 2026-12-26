@@ -117,6 +117,7 @@ OC.L10N.register(
 	"Email" : "E-mail",
 	"Email could not be sent. Check mail settings." : "Nie udało się wysłać e-maila. Sprawdź ustawienia poczty.",
 	"Email is best-effort — no reply SLA. Need booked help? Use Support & us." : "E-mail na zasadzie best-effort — bez SLA odpowiedzi. Potrzebują Państwo zamówionej pomocy? Użyj strony »Wesprzyj nas«.",
+	"Email was not sent because the outgoing mail limit was reached. Try again later." : "E-mail nie został wysłany, ponieważ osiągnięto limit poczty wychodzącej. Ponów próbę później.",
 	"Email, Slack, webhook" : "E-mail, Slack, webhook",
 	"Encryption passphrase" : "Fraza szyfrująca",
 	"Enter something to search for." : "Wpisz coś do wyszukania.",

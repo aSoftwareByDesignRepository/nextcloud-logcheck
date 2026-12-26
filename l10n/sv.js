@@ -117,6 +117,7 @@ OC.L10N.register(
 	"Email" : "E-post",
 	"Email could not be sent. Check mail settings." : "E-post kunde inte skickas. Kontrollera e-postinställningarna.",
 	"Email is best-effort — no reply SLA. Need booked help? Use Support & us." : "E-post är best-effort — ingen svarstid-SLA. Behöver bokad hjälp? Använd sidan »Stöd oss«.",
+	"Email was not sent because the outgoing mail limit was reached. Try again later." : "E-posten skickades inte eftersom gränsen för utgående e-post har nåtts. Försök igen senare.",
 	"Email, Slack, webhook" : "E-post, Slack, webhook",
 	"Encryption passphrase" : "Krypteringslösenfras",
 	"Enter something to search for." : "Ange något att söka efter.",
