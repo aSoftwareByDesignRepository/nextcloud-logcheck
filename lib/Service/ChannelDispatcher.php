@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\LogCheck\Service;
 
+use OCA\LogCheck\Exception\MailSuppressedException;
 use OCA\LogCheck\Service\Channel\EmailChannel;
 use OCA\LogCheck\Service\Channel\NotificationChannel;
 use OCA\LogCheck\Service\Channel\SlackChannel;
@@ -69,6 +70,23 @@ final class ChannelDispatcher
 					]);
 				}
 				$this->channelStateStore->recordSuccess($channel);
+			} catch (MailSuppressedException $e) {
+				// The durable mail guard intentionally suppressed every recipient.
+				// Complete the pending row so the watch workflow is neither failed
+				// nor retried into duplicate/budget pressure; journal the honest state.
+				$this->deliveryStore->record($row['event_id'], $channel, 'suppressed');
+				if (!$this->pendingStore->markSent($row['event_id'], $channel, $claimGen)) {
+					$this->logger->warning('HealthCheck markSent lost claim generation (mail suppressed)', [
+						'app' => 'logcheck',
+						'channel' => $channel,
+						'event_id' => $row['event_id'],
+					]);
+				}
+				$this->logger->warning('HealthCheck outbound mail suppressed by durable abuse guard', [
+					'app' => 'logcheck',
+					'channel' => $channel,
+					'event_id' => $row['event_id'],
+				]);
 			} catch (\Throwable $e) {
 				// non-fatal + compensated, not swallowed: the pending row is marked
 				// failed (retryable), the delivery ledger records 'failed', and the
@@ -95,14 +113,16 @@ final class ChannelDispatcher
 	 * @param array<string, mixed> $payload
 	 * @param array<string, mixed> $settings
 	 */
-	public function send(string $channel, array $payload, array $settings): void
+	public function send(string $channel, array $payload, array $settings, ?string $actorUserId = null, string $remoteAddr = ''): void
 	{
 		$channels = $settings['channels'] ?? [];
 		$allowPrivate = !empty($settings['allow_private_webhooks']);
 		match ($channel) {
 			'email' => $this->emailChannel->send(
 				$payload,
-				array_values(array_filter($channels['email']['recipients'] ?? [], 'is_string'))
+				array_values(array_filter($channels['email']['recipients'] ?? [], 'is_string')),
+				$actorUserId,
+				$remoteAddr,
 			),
 			'slack' => $this->sendSlack($payload, $channels['slack'] ?? [], $allowPrivate),
 			'webhook' => $this->sendWebhook($payload, $channels['webhook'] ?? [], $allowPrivate),

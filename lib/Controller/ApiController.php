@@ -7,6 +7,7 @@ namespace OCA\LogCheck\Controller;
 use OCA\LogCheck\AppInfo\Application;
 use OCA\LogCheck\Exception\ConflictException;
 use OCA\LogCheck\Exception\ForbiddenException;
+use OCA\LogCheck\Exception\MailSuppressedException;
 use OCA\LogCheck\Exception\UnsupportedBackendException;
 use OCA\LogCheck\Exception\ValidationException;
 use OCA\LogCheck\Service\AccessService;
@@ -186,7 +187,7 @@ class ApiController extends Controller
 			}
 
 			$emailPayload = $this->payloadBuilder->buildTestPayload('email', $ephemeral);
-			$this->channelDispatcher->send('email', $emailPayload, $ephemeral);
+			$this->channelDispatcher->send('email', $emailPayload, $ephemeral, $uid, $this->request->getRemoteAddress());
 
 			if ($slackUrl !== '') {
 				$slackPayload = $this->payloadBuilder->buildTestPayload('slack', $ephemeral);
@@ -277,7 +278,7 @@ class ApiController extends Controller
 			$code = $this->classifyOutboundFailure($e);
 			return new JSONResponse([
 				'error' => $code,
-				'message' => $code === 'LCK_HTTP_FAILED' ? $this->tSafe(self::SAFE_HTTP_ERROR) : $this->tSafe(self::SAFE_MAIL_ERROR),
+				'message' => $this->outboundFailureMessage($e, $code),
 			], Http::STATUS_BAD_REQUEST);
 		}
 	}
@@ -332,7 +333,7 @@ class ApiController extends Controller
 					}
 					$settings['channels']['email']['recipients'] = array_values(array_unique($recipients));
 					$payload = $this->payloadBuilder->buildTestPayload($channel, $settings);
-					$this->channelDispatcher->send($channel, $payload, $settings);
+					$this->channelDispatcher->send($channel, $payload, $settings, $uid, $this->request->getRemoteAddress());
 					$fp = SettingsService::emailRecipientsFingerprint($settings['channels']['email']['recipients']);
 					$this->channelTestProof->markUrl($uid, 'email', $fp);
 					$this->channelStateStore->recordSuccess('email');
@@ -341,7 +342,7 @@ class ApiController extends Controller
 				}
 			}
 
-			$this->channelDispatcher->send($channel, $payload, $settings);
+			$this->channelDispatcher->send($channel, $payload, $settings, $uid, $this->request->getRemoteAddress());
 			$this->channelStateStore->recordSuccess($channel);
 			$this->auditService->log($uid, 'channel_tested', ['channel' => $channel]);
 			return new JSONResponse(['ok' => true]);
@@ -352,7 +353,7 @@ class ApiController extends Controller
 			$code = $this->classifyOutboundFailure($e);
 			return new JSONResponse([
 				'error' => $code,
-				'message' => $code === 'LCK_HTTP_FAILED' ? $this->tSafe(self::SAFE_HTTP_ERROR) : $this->tSafe(self::SAFE_MAIL_ERROR),
+				'message' => $this->outboundFailureMessage($e, $code),
 			], Http::STATUS_BAD_REQUEST);
 		}
 	}
@@ -715,6 +716,14 @@ class ApiController extends Controller
 			return 'LCK_HTTP_FAILED';
 		}
 		return 'LCK_MAIL_FAILED';
+	}
+
+	private function outboundFailureMessage(\Throwable $e, string $code): string
+	{
+		if ($e instanceof MailSuppressedException) {
+			return $this->tSafe('Email was not sent because the outgoing mail limit was reached. Try again later.');
+		}
+		return $this->tSafe($code === 'LCK_HTTP_FAILED' ? self::SAFE_HTTP_ERROR : self::SAFE_MAIL_ERROR);
 	}
 
 	/** @return array<string, mixed> */

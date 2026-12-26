@@ -75,6 +75,46 @@ final class OutboundMailRateLimitServiceTest extends TestCase
 		self::assertSame($expectedLtCalls, array_column($expr->ltCalls, 1));
 	}
 
+	public function testIpBudgetRowsPersistAggregateHashNeverRawIp(): void
+	{
+		$expr = new RecordingExpr();
+		$qbs = array_map(fn (): IQueryBuilder => $this->counterUpdateQb(0, $expr), range(1, 6));
+		$db = $this->createMock(IDBConnection::class);
+		$db->method('inTransaction')->willReturn(false);
+		$db->expects(self::exactly(6))->method('getQueryBuilder')->willReturnOnConsecutiveCalls(...$qbs);
+
+		$inserts = [];
+		$db->method('insertIgnoreConflict')->willReturnCallback(static function (string $table, array $values) use (&$inserts): int {
+			$inserts[] = [$table, $values];
+			return 1;
+		});
+
+		$service = new OutboundMailRateLimitService($db, $this->timeFactory);
+		self::assertNotNull($service->reserve('alert_digest', 'alice', 'ops@example.org', 'evt-ip-privacy', '', null, '203.0.113.10'));
+
+		$ipRows = array_values(array_filter($inserts, static fn (array $row): bool => in_array($row[1]['window_kind'] ?? '', ['ip_hour', 'ip_day'], true)));
+		self::assertCount(2, $ipRows);
+		foreach ($ipRows as [, $values]) {
+			self::assertSame('-', $values['actor_user_id']);
+			self::assertSame(hash('sha256', '203.0.113.10'), $values['recipient_hash']);
+			self::assertStringNotContainsString('203.0.113.10', json_encode($values) ?: '');
+		}
+	}
+
+	public function testInvalidRemoteAddrCannotMintUnlimitedIpBuckets(): void
+	{
+		$expr = new RecordingExpr();
+		$qbs = array_map(fn (): IQueryBuilder => $this->counterUpdateQb(1, $expr), range(1, 4));
+		$db = $this->createMock(IDBConnection::class);
+		$db->method('inTransaction')->willReturn(false);
+		$db->expects(self::exactly(4))->method('getQueryBuilder')->willReturnOnConsecutiveCalls(...$qbs);
+		$db->method('insertIgnoreConflict')->willReturn(1);
+
+		$service = new OutboundMailRateLimitService($db, $this->timeFactory);
+		self::assertNotNull($service->reserve('alert_digest', 'alice', 'ops@example.org', 'evt-invalid-ip', '', null, ' attacker-controlled-text '));
+		self::assertSame([18, 24, 120, 720], array_column($expr->ltCalls, 1), 'invalid remote text must degrade to no IP bucket, not a unique bucket');
+	}
+
 	public function testReserveWithoutRemoteAddrSkipsIpBudgets(): void
 	{
 		$expr = new RecordingExpr();

@@ -37,7 +37,7 @@ class TestChannelCommand extends Command
 		$settings = $this->settingsService->getRawSettings();
 		$payload = $this->payloadBuilder->buildTestPayload($channel, $settings);
 		try {
-			$this->channelDispatcher->send($channel, $payload, $settings);
+			$this->channelDispatcher->send($channel, $payload, $settings, 'occ');
 			$this->channelStateStore->recordSuccess($channel);
 			$output->writeln('OK');
 			return Command::SUCCESS;

@@ -77,6 +77,14 @@ class Application extends App implements IBootstrap
 			);
 		});
 
+		$context->registerService(\OCA\LogCheck\Service\OutboundMailRateLimitService::class, function ($c): \OCA\LogCheck\Service\OutboundMailRateLimitService {
+			return new \OCA\LogCheck\Service\OutboundMailRateLimitService(
+				$c->get(IDBConnection::class),
+				$c->get(\OCP\AppFramework\Utility\ITimeFactory::class),
+				$c->get(\Psr\Log\LoggerInterface::class),
+			);
+		});
+
 		// ── Config & data transfer (test → production) ──────────────────
 		$context->registerService(\OCA\LogCheck\ConfigTransfer\TransferManifest::class, fn () => new \OCA\LogCheck\ConfigTransfer\TransferManifest());
 		$context->registerService(\OCA\LogCheck\ConfigTransfer\TransferHooks::class, function ($c): \OCA\LogCheck\ConfigTransfer\TransferHooks {

@@ -845,6 +845,80 @@ function mutants(string $root): array
 			'filter' => 'SsrfGuardTest::testPinToRejectsMetadataIpEvenWithAllowPrivate',
 		],
 		[
+			'name' => 'EmailChannel sends despite refused durable mail reservation',
+			'file' => $root . '/lib/Service/Channel/EmailChannel.php',
+			'search' => 'if ($reservation === null) {
+				// Duplicate, over budget, or durable guard unavailable: suppress only',
+			'replace' => 'if (false && $reservation === null) {
+				// MUTANT: duplicate/over-budget mail is still dispatched',
+			'filter' => 'EmailChannelTest::testDuplicateOrOverBudgetEdgeCollapsesBeforeSmtpDispatch',
+		],
+		[
+			'name' => 'EmailChannel does not release exact mail edge after SMTP failure',
+			'file' => $root . '/lib/Service/Channel/EmailChannel.php',
+			'search' => '$this->outboundMailRateLimit->release($reservation);
+				throw $e;',
+			'replace' => '// MUTANT: burn the exact edge after definite SMTP failure
+				throw $e;',
+			'filter' => 'EmailChannelTest::testDefiniteSmtpExceptionReleasesExactEdgeAndRethrows',
+		],
+		[
+			'name' => 'ChannelDispatcher journals suppressed mail as sent',
+			'file' => $root . '/lib/Service/ChannelDispatcher.php',
+			'search' => "\$this->deliveryStore->record(\$row['event_id'], \$channel, 'suppressed');",
+			'replace' => "\$this->deliveryStore->record(\$row['event_id'], \$channel, 'sent');",
+			'filter' => 'ChannelDispatcherTest::testSuppressedMailCompletesPendingRowWithoutWorkflowFailure',
+		],
+		[
+			'name' => "EmailChannel ignores backend-reported recipient failure",
+			'file' => $root . '/lib/Service/Channel/EmailChannel.php',
+			'search' => "if (\$failedRecipients !== []) {\n					throw new \\RuntimeException('Email could not be sent. Check mail settings.');\n				}",
+			'replace' => "if (false && \$failedRecipients !== []) {\n					throw new \\RuntimeException('Email could not be sent. Check mail settings.');\n				}",
+			'filter' => "EmailChannelTest::testBackendReportedRecipientFailureReleasesExactEdge",
+		],
+		[
+			'name' => "ChannelDispatcher drops initiating actor before email reservation",
+			'file' => $root . '/lib/Service/ChannelDispatcher.php',
+			'search' => "array_values(array_filter(\$channels['email']['recipients'] ?? [], 'is_string')),\n				\$actorUserId,\n				\$remoteAddr,\n			),",
+			'replace' => "array_values(array_filter(\$channels['email']['recipients'] ?? [], 'is_string')),\n				null,\n				\$remoteAddr,\n			),",
+			'filter' => "ChannelDispatcherTest::testDirectEmailSendForwardsInitiatingActorWithoutPayloadMutation",
+		],
+		[
+			'name' => "EmailChannel trusts payload-supplied remote address",
+			'file' => $root . '/lib/Service/Channel/EmailChannel.php',
+			'search' => "\$remoteAddr = trim(\$remoteAddr);",
+			'replace' => "\$remoteAddr = trim((string)(\$payload['remote_addr'] ?? \$remoteAddr));",
+			'filter' => "EmailChannelTest::testPayloadCannotOverrideTrustedRemoteAddr",
+		],
+		[
+			'name' => "OutboundMailRateLimitService joins caller transaction",
+			'file' => $root . '/lib/Service/OutboundMailRateLimitService.php',
+			'search' => "if (\$this->db->inTransaction()) {\n				// SMTP dispatch is a post-commit side effect. Joining a caller's\n				// transaction cannot provide the promised durable pre-dispatch edge:\n				// a later outer rollback would erase the counters after mail left.\n				\$this->logger?->warning('logcheck: outbound mail guard refused reservation inside an outer transaction', [\n					'app' => 'logcheck',\n					'kind' => \$kind,\n				]);\n				return null;\n			}\n			\$this->db->beginTransaction();",
+			'replace' => "\$this->db->beginTransaction();",
+			'filter' => "OutboundMailRateLimitServiceTest::testOuterTransactionSuppressesBeforeAnyDurableWrite",
+		],
+		[
+			'name' => "OutboundMailRateLimitService drops conditional budget predicate",
+			'file' => $root . '/lib/Service/OutboundMailRateLimitService.php',
+			'search' => "->where(\$qb->expr()->eq('scope_hash', \$qb->createNamedParameter(\$scopeHash)))\n				->andWhere(\$qb->expr()->lt('send_count', \$qb->createNamedParameter(\$limit, IQueryBuilder::PARAM_INT)));",
+			'replace' => "->where(\$qb->expr()->eq('scope_hash', \$qb->createNamedParameter(\$scopeHash)));",
+			'filter' => "OutboundMailRateLimitServiceTest::testSuccessfulReserveWrapsEventAndConditionalCountersInOneTransaction",
+		],
+		[
+			'name' => "OutboundMailRateLimitService commits suppressed overflow",
+			'file' => $root . '/lib/Service/OutboundMailRateLimitService.php',
+			'search' => "if (\$overBudget !== null) {\n				\$this->db->rollBack();",
+			'replace' => "if (\$overBudget !== null) {\n				// MUTANT: suppressed overflow remains durable",
+			'filter' => "OutboundMailRateLimitServiceTest::testOverBudgetRollsBackAndDoesNotInsertOrIncrementASuppressedAttempt",
+		],
+		[
+			'name' => "OutboundMailRateLimitService skips committed reservation transaction",
+			'file' => $root . '/lib/Service/OutboundMailRateLimitService.php',
+			'search' => "\$this->db->commit();\n			return \$eventHash;",
+			'replace' => "// MUTANT: reservation/counters never commit\n			return \$eventHash;",
+			'filter' => "OutboundMailRateLimitServiceTest::testSuccessfulReserveWrapsEventAndConditionalCountersInOneTransaction",
+		],
+		[
 			'name' => 'PayloadBuilder deep_link regresses to nonexistent logreader section (GH #2)',
 			'file' => $root . '/lib/Service/PayloadBuilder.php',
 			'search' => '$payload[\'deep_link\'] = $this->urlGenerator->getAbsoluteURL(\'/settings/admin/logging\');',
@@ -890,7 +964,7 @@ function runMutant(array $m, string $phpunit, string $root): bool
 	}
 
 	$cmd = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($phpunit)
-		. ' --testsuite unit --filter ' . escapeshellarg($m['filter'])
+		. ' --do-not-cache-result --testsuite unit --filter ' . escapeshellarg($m['filter'])
 		. ' 2>&1';
 	$cwd = getcwd();
 	chdir($root);

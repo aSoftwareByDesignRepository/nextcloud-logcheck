@@ -13,6 +13,7 @@ use OCA\LogCheck\Service\FileTailer;
 use OCA\LogCheck\Service\FilterService;
 use OCA\LogCheck\Service\LeaseService;
 use OCA\LogCheck\Service\LogBackendService;
+use OCA\LogCheck\Service\OutboundMailRateLimitService;
 use OCA\LogCheck\Service\PayloadBuilder;
 use OCA\LogCheck\Service\PendingStore;
 use OCA\LogCheck\Service\SettingsService;
@@ -81,6 +82,7 @@ class WatchRunnerTest extends TestCase
 			$jobs,
 			$logger,
 			$this->topology,
+			$this->createMock(OutboundMailRateLimitService::class),
 		);
 	}
 
@@ -206,6 +208,7 @@ class WatchRunnerTest extends TestCase
 			$jobs,
 			$logger,
 			$this->topology,
+			$this->createMock(OutboundMailRateLimitService::class),
 		);
 
 		$this->lease->expects(self::once())->method('acquire')->willReturn(true);

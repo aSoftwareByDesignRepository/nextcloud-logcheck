@@ -34,6 +34,7 @@ final class WatchRunner
 		private readonly IJobList $jobList,
 		private readonly LoggerInterface $logger,
 		private readonly TopologyGuard $topologyGuard,
+		private readonly OutboundMailRateLimitService $outboundMailRateLimit,
 	) {
 	}
 
@@ -180,6 +181,7 @@ final class WatchRunner
 
 			$this->deliveryStore->purgeOld();
 			$this->pendingStore->purgeExpired();
+			$this->outboundMailRateLimit->purgeExpiredRows();
 
 			$continuation = false;
 			if (!empty($chunk['unread_remain'])) {

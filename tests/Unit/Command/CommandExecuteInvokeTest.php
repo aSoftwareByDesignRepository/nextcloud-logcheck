@@ -83,7 +83,7 @@ final class CommandExecuteInvokeTest extends TestCase
 		$payload = $this->createMock(PayloadBuilder::class);
 		$payload->expects(self::once())->method('buildTestPayload')->with('notification', self::anything())->willReturn(['t' => 1]);
 		$dispatcher = $this->createMock(ChannelDispatcher::class);
-		$dispatcher->expects(self::once())->method('send')->with('notification', ['t' => 1], self::anything());
+		$dispatcher->expects(self::once())->method('send')->with('notification', ['t' => 1], self::anything(), 'occ');
 		$state = $this->createMock(ChannelStateStore::class);
 		$state->expects(self::once())->method('recordSuccess')->with('notification');
 

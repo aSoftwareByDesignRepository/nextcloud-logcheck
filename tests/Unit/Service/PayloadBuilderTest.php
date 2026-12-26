@@ -242,4 +242,19 @@ class PayloadBuilderTest extends TestCase
 		self::assertStringNotContainsString('AKIAIOSFODNN7EXAMPLE', $sample);
 		self::assertStringNotContainsString('ghp_abcdefghijklmnopqrstuvwxyz0123456789', $sample);
 	}
+	public function testBuildTestPayloadDoesNotLeakMailTransportMetadata(): void
+	{
+		$url = $this->createMock(IURLGenerator::class);
+		$url->method('getAbsoluteURL')->willReturn('https://cloud.example.org/');
+		$apps = $this->createMock(IAppManager::class);
+		$apps->method('isEnabledForUser')->willReturn(false);
+		$builder = new PayloadBuilder($url, $apps);
+
+		$payload = $builder->buildTestPayload('email', ['coalesce_seconds' => 300]);
+
+		self::assertArrayNotHasKey('mail_kind', $payload);
+		self::assertArrayNotHasKey('actor_user_id', $payload);
+		self::assertStringStartsWith('test-', (string)$payload['event_id']);
+	}
+
 }

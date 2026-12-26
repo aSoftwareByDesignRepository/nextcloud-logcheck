@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\LogCheck\Tests\Unit\Service;
 
+use OCA\LogCheck\Exception\MailSuppressedException;
 use OCA\LogCheck\Service\Channel\EmailChannel;
 use OCA\LogCheck\Service\Channel\NotificationChannel;
 use OCA\LogCheck\Service\Channel\SlackChannel;
@@ -248,4 +249,54 @@ class ChannelDispatcherTest extends TestCase
 			],
 		]);
 	}
+	public function testSuppressedMailCompletesPendingRowWithoutWorkflowFailure(): void
+	{
+		$this->pending->expects(self::exactly(2))->method('claimOne')
+			->willReturnOnConsecutiveCalls(
+				[
+					'event_id' => 'evt-suppressed',
+					'channel' => 'email',
+					'payload' => ['total_matched' => 1],
+					'attempts' => 0,
+					'status' => 'sending',
+					'created_at' => time(),
+					'updated_at' => 3003,
+					'claim_gen' => 3003,
+				],
+				null
+			);
+		$this->state->method('isDisabled')->willReturn(false);
+		$this->delivery->method('hasSent')->willReturn(false);
+		$this->email->expects(self::once())->method('send')
+			->willThrowException(new MailSuppressedException('suppressed'));
+
+		$this->delivery->expects(self::once())->method('record')
+			->with('evt-suppressed', 'email', 'suppressed');
+		$this->pending->expects(self::once())->method('markSent')
+			->with('evt-suppressed', 'email', 3003);
+		$this->pending->expects(self::never())->method('markFailed');
+		$this->state->expects(self::never())->method('recordFailure');
+
+		$this->dispatcher->dispatchPending([
+			'channels' => [
+				'email' => ['enabled' => true, 'recipients' => ['a@b.c']],
+			],
+		]);
+	}
+
+	public function testDirectEmailSendForwardsInitiatingActorWithoutPayloadMutation(): void
+	{
+		$payload = ['event_id' => 'test-actor-forward', 'total_matched' => 1];
+		$this->email->expects(self::once())->method('send')
+			->with($payload, ['ops@example.org'], 'alice');
+
+		$this->dispatcher->send('email', $payload, [
+			'channels' => [
+				'email' => ['enabled' => true, 'recipients' => ['ops@example.org']],
+			],
+		], 'alice');
+
+		self::assertArrayNotHasKey('actor_user_id', $payload);
+	}
+
 }

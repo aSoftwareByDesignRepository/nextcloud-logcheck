@@ -145,6 +145,10 @@ final class TransferManifest extends AbstractTransferManifest
 			'lck_chan_state' => ['class' => 'internal'],
 			// Distributed watch leases — live coordination, dead on arrival.
 			'lck_locks' => ['class' => 'internal'],
+			// Outbound-mail abuse reservations/counters — recipient hashes and
+			// retry budgets are instance-local operational state, never config.
+			'lck_mail_events' => ['class' => 'internal'],
+			'lck_mail_budget' => ['class' => 'internal'],
 
 			// ══ delivery journal — a log, never transferred ══
 			'lck_delivery' => ['class' => 'log'],

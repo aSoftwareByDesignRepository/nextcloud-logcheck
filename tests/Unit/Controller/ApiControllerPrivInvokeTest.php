@@ -123,6 +123,7 @@ class ApiControllerPrivInvokeTest extends TestCase
 			return '';
 		});
 		$this->request->method('getParams')->willReturn($body);
+		$this->request->method('getRemoteAddress')->willReturn('198.51.100.24');
 
 		$factory = $this->createMock(ICacheFactory::class);
 		$factory->method('createDistributed')->willReturn($this->cache);
@@ -302,6 +303,28 @@ class ApiControllerPrivInvokeTest extends TestCase
 		);
 	}
 
+	public function testMailSuppressionKeepsSpecificSafeMessage(): void
+	{
+		$this->settings->method('getRawSettings')->willReturn([
+			'channels' => ['email' => ['enabled' => true, 'recipients' => ['a@b.c']]],
+		]);
+		$this->payloadBuilder->method('buildTestPayload')->willReturn(['t' => 1]);
+		$this->dispatcher->expects(self::once())->method('send')
+			->willThrowException(new \OCA\LogCheck\Exception\MailSuppressedException(
+				'Email was not sent because the outgoing mail limit was reached. Try again later.'
+			));
+		$this->channelState->expects(self::once())->method('recordFailure');
+
+		$res = $this->controller([])->testChannel('email');
+
+		self::assertSame(Http::STATUS_BAD_REQUEST, $res->getStatus());
+		self::assertSame('LCK_MAIL_FAILED', $res->getData()['error']);
+		self::assertSame(
+			'L10N:Email was not sent because the outgoing mail limit was reached. Try again later.',
+			$res->getData()['message']
+		);
+	}
+
 	/** requestBody via testChannel ephemeral recipients (reads JSON/params body) */
 	public function testRequestBodyViaEphemeralEmailRecipients(): void
 	{
@@ -309,7 +332,8 @@ class ApiControllerPrivInvokeTest extends TestCase
 			'channels' => ['email' => ['enabled' => true, 'recipients' => []]],
 		]);
 		$this->payloadBuilder->method('buildTestPayload')->willReturn(['t' => 1]);
-		$this->dispatcher->expects(self::once())->method('send');
+		$this->dispatcher->expects(self::once())->method('send')
+			->with('email', self::anything(), self::anything(), 'admin', '198.51.100.24');
 		$this->channelState->expects(self::once())->method('recordSuccess')->with('email');
 		$this->testProof->expects(self::once())->method('markUrl');
 		$this->audit->expects(self::once())->method('log');

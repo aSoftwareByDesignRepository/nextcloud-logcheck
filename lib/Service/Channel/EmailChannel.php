@@ -41,7 +41,7 @@ final class EmailChannel
 		$kind = $this->mailKind($payload);
 		$actor = $this->actorUserId($actorUserId);
 		[$entityType, $entityId] = $this->entityEdge($kind);
-		$remoteAddr = trim((string)($payload['remote_addr'] ?? $remoteAddr));
+		$remoteAddr = trim($remoteAddr);
 		$sent = 0;
 		$suppressed = 0;
 

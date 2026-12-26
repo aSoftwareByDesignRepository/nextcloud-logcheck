@@ -41,6 +41,8 @@ final class UpgradeBackupCatalog
 		'lck_cursor',
 		'lck_delivery',
 		'lck_locks',
+		'lck_mail_budget',
+		'lck_mail_events',
 		'lck_pending',
 		'lck_settings',
 	];
@@ -52,6 +54,8 @@ final class UpgradeBackupCatalog
 		'lck_cursor',
 		'lck_delivery',
 		'lck_locks',
+		'lck_mail_budget',
+		'lck_mail_events',
 		'lck_pending',
 		'lck_settings',
 	];

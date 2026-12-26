@@ -26,6 +26,8 @@ final class SchemaTableCatalog
 		'lck_cursor',
 		'lck_delivery',
 		'lck_locks',
+		'lck_mail_budget',
+		'lck_mail_events',
 		'lck_pending',
 		'lck_settings',
 	];

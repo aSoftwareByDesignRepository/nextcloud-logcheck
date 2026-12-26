@@ -13,6 +13,7 @@ use OCP\AppFramework\IAppContainer;
 use OCP\INavigationManager;
 use OCP\IUserSession;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 
 /**
  * Critic MF: invoke Application::register and ::boot (not factory source-parse theater).
@@ -26,7 +27,7 @@ final class ApplicationBootstrapInvokeTest extends TestCase
 		$context->expects(self::once())->method('registerNotifierService')->with(Notifier::class);
 		$context->expects(self::atLeast(4))->method('registerService');
 
-		$app = new Application();
+		$app = self::newApplication();
 		$app->register($context);
 	}
 
@@ -43,7 +44,7 @@ final class ApplicationBootstrapInvokeTest extends TestCase
 		$boot = $this->createMock(IBootContext::class);
 		$boot->expects(self::once())->method('getAppContainer')->willReturn($container);
 
-		(new Application())->boot($boot);
+		(self::newApplication())->boot($boot);
 	}
 
 	public function testNavGateClosureHidesEntryForAnonymous(): void
@@ -65,11 +66,23 @@ final class ApplicationBootstrapInvokeTest extends TestCase
 
 		$boot = $this->createMock(IBootContext::class);
 		$boot->method('getAppContainer')->willReturn($container);
-		(new Application())->boot($boot);
+		(self::newApplication())->boot($boot);
 
 		self::assertInstanceOf(\Closure::class, $captured);
 		$entry = $captured();
 		self::assertSame('logcheck', $entry['id']);
 		self::assertSame('hidden', $entry['type']);
 	}
+	/**
+	 * Host unit runs have OCP interfaces but no OC server/container internals.
+	 * register()/boot() are the behavior under test here; the framework constructor
+	 * is exercised by the real container in integration, not by this host harness.
+	 */
+	private static function newApplication(): Application
+	{
+		$app = (new ReflectionClass(Application::class))->newInstanceWithoutConstructor();
+		self::assertInstanceOf(Application::class, $app);
+		return $app;
+	}
+
 }

@@ -18,10 +18,10 @@ use Psr\Log\LoggerInterface;
  * actor/recipient/entity counters are incremented atomically. Guard failure
  * suppresses only the email leg; it never fails the underlying log/watch workflow.
  *
- * IP-based rate limiting (NN-XX / SF-Z10): prevents mail-bombing by varying
- * log content. Each unique remoteAddr gets its own budget bucket, bounded
- * independently of event fingerprints, so an attacker cannot bypass limits
- * by varying log payloads.
+ * IP-based rate limiting prevents mail-bombing by varying log content. Each
+ * validated remote IP gets its own hashed budget bucket, bounded independently
+ * of event fingerprints, so an attacker cannot bypass limits by varying log
+ * payloads.
  */
 class OutboundMailRateLimitService
 {
@@ -37,6 +37,9 @@ class OutboundMailRateLimitService
 	// IP-based budgets (new, independent of event fingerprints).
 	public const MAX_PER_IP_HOUR = 24;
 	public const MAX_PER_IP_DAY = 720;
+
+	private const EVENT_RETENTION_SECONDS = 7 * 24 * 3600;
+	private const BUDGET_RETENTION_SECONDS = 3 * 24 * 3600;
 
 	public function __construct(
 		private readonly IDBConnection $db,
@@ -68,6 +71,10 @@ class OutboundMailRateLimitService
 		$recipientKey = strtolower(trim($recipientKey));
 		$dedupeKey = trim($dedupeKey);
 		$remoteAddr = trim($remoteAddr);
+		if ($remoteAddr !== '' && filter_var($remoteAddr, FILTER_VALIDATE_IP) === false) {
+			// Never let caller/log-controlled text mint unlimited IP buckets.
+			$remoteAddr = '';
+		}
 		if ($kind === '' || $actorUserId === '' || $recipientKey === '' || $dedupeKey === '') {
 			return null;
 		}
@@ -118,10 +125,10 @@ class OutboundMailRateLimitService
 				&& !$this->incrementCounterWithinBudget('actor_day', $dayKey, $actorUserId, self::AGGREGATE_RECIPIENT, self::MAX_PER_ACTOR_DAY)) {
 				$overBudget = 'actor_day';
 			}
-			if ($overBudget === null && $ipHash !== '' && !$this->incrementCounterWithinBudget('ip_hour', $hourKey, $remoteAddr, $ipHash, self::MAX_PER_IP_HOUR)) {
+			if ($overBudget === null && $ipHash !== '' && !$this->incrementCounterWithinBudget('ip_hour', $hourKey, self::AGGREGATE_ACTOR, $ipHash, self::MAX_PER_IP_HOUR)) {
 				$overBudget = 'ip_hour';
 			}
-			if ($overBudget === null && $ipHash !== '' && !$this->incrementCounterWithinBudget('ip_day', $dayKey, $remoteAddr, $ipHash, self::MAX_PER_IP_DAY)) {
+			if ($overBudget === null && $ipHash !== '' && !$this->incrementCounterWithinBudget('ip_day', $dayKey, self::AGGREGATE_ACTOR, $ipHash, self::MAX_PER_IP_DAY)) {
 				$overBudget = 'ip_day';
 			}
 
@@ -133,7 +140,6 @@ class OutboundMailRateLimitService
 					'actor' => $actorUserId,
 					'entityType' => $entityType,
 					'entityId' => $entityId,
-					'remoteAddr' => $remoteAddr,
 					'overBudget' => $overBudget,
 				]);
 				return null;
