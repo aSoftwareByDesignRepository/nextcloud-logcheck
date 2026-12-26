@@ -2,7 +2,7 @@
 /** @var array $_ */
 /** @var \OCP\IL10N $l */
 $links = is_array($_['supportLinks'] ?? null) ? $_['supportLinks'] : [];
-$newWindow = $l->t('(opens in a new window)');
+$newTab = $l->t('(opens in a new tab)');
 $sponsorsUrl = trim((string)($links['sponsorsUrl'] ?? ''));
 $enterpriseMailto = trim((string)($links['enterpriseMailto'] ?? ''));
 $supportPageUrl = trim((string)($links['supportPageUrl'] ?? ''));
@@ -26,8 +26,9 @@ $supportPageOk = $supportPageUrl !== ''
 				<li>
 					<a class="lck-btn lck-btn--primary" href="<?php p($sponsorsUrl); ?>"
 						target="_blank" rel="noopener noreferrer"
-						aria-label="<?php p($l->t('GitHub Sponsors') . ' ' . $newWindow); ?>">
+						aria-label="<?php p($l->t('GitHub Sponsors') . ' ' . $newTab); ?>">
 						<?php p($l->t('GitHub Sponsors')); ?>
+						<span class="lck-support__new-tab"><?php p($newTab); ?></span>
 					</a>
 				</li>
 			</ul>
@@ -51,8 +52,9 @@ $supportPageOk = $supportPageUrl !== ''
 	<?php if ($supportPageOk) { ?>
 		<p class="lck-muted lck-support__website"><?php p($l->t('More on our website')); ?>:
 			<a class="lck-support__website-link" href="<?php p($supportPageUrl); ?>" target="_blank" rel="noopener noreferrer"
-				aria-label="<?php p($l->t('More on our website') . ' ' . $newWindow); ?>">
+				aria-label="<?php p($l->t('More on our website') . ' ' . $newTab); ?>">
 				<?php p($supportPageUrl); ?>
+				<span class="lck-support__new-tab"><?php p($newTab); ?></span>
 			</a>
 		</p>
 	<?php } ?>

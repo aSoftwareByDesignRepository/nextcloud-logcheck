@@ -614,6 +614,18 @@
 	word-break: break-word;
 }
 
+#content.app-logcheck .lck-support__new-tab {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
 /* ≤480px full-bleed: the config-transfer pack intends
    'dialog.lck-dialog { margin:0; max-width:100vw }' at (0,1,1), but
    check-shell's common/dialogs.css pins open dialogs at
