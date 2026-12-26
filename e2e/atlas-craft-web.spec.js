@@ -9,7 +9,12 @@ const fs = require('fs');
 const path = require('path');
 const { login, gotoLogCheck } = require('./helpers');
 const { setUserTheme, resetUserTheme } = require('./helpers/theming');
-const { patchWatchRuntime } = require('./helpers/atlas-runtime-seed');
+const {
+	patchWatchRuntime,
+	snapshotSlackChannelState,
+	disableSlackChannelForCraft,
+	restoreSlackChannelState,
+} = require('./helpers/atlas-runtime-seed');
 
 /**
  * Track-switch checkbox is visually hidden; label intercepts clicks.
@@ -213,7 +218,23 @@ test.describe('Atlas web craft screenshots', () => {
 				opts.scrollBlock = 'center';
 			}
 
-			const bytes = await shot(page, file, opts);
+			let restoreSlackAfterShot = false;
+			let slackCraftState = null;
+			if (p.id === 'alerts') {
+				slackCraftState = snapshotSlackChannelState();
+				restoreSlackAfterShot = true;
+				disableSlackChannelForCraft();
+				await page.reload({ waitUntil: 'domcontentloaded' });
+				await expect(page.locator(p.wait).first()).toBeVisible({ timeout: 30_000 });
+			}
+			let bytes;
+			try {
+				bytes = await shot(page, file, opts);
+			} finally {
+				if (restoreSlackAfterShot) {
+					restoreSlackChannelState(slackCraftState);
+				}
+			}
 			meta.files.push({ id: p.id, path: `craft/logcheck-web-${p.id}.png`, bytes });
 			console.log('craft', file, bytes);
 

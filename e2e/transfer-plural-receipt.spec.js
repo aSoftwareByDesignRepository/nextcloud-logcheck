@@ -89,7 +89,7 @@ async function apiSettings(page, method, body) {
 function sweepQueuedTransferJobs() {
 	const ids = execFileSync('docker', [
 		'compose', 'exec', '-T', 'mariadb', 'bash', '-lc',
-		`mariadb -u nextcloud -pnextcloud_password nextcloud -N -e "
+		`mariadb -u root -p"$MYSQL_ROOT_PASSWORD" nextcloud -N -e "
 			SELECT id FROM oc_jobs WHERE class LIKE '%TransferApplyJob%';"`,
 	], { cwd: composeRoot, encoding: 'utf8', timeout: 60_000 })
 		.split('\n').map((s) => s.trim()).filter(Boolean);

@@ -172,8 +172,8 @@ test.describe('Momos API/Auth matrix', () => {
 	});
 
 	test('App Admin: NC-only endpoints stay 403; entitled reads still work', async ({ page }) => {
-		const user = process.env.E2E_APP_ADMIN_USER || 'momos_appadmin';
-		const pass = process.env.E2E_APP_ADMIN_PASS || 'MomosAppAdm1n!';
+		const user = process.env.E2E_APP_ADMIN_USER || 'lck_ds_probe';
+		const pass = process.env.E2E_APP_ADMIN_PASS || process.env.DS_PROBE_PASS || 'DsProbe!lck2026';
 		test.skip(!user || !pass, 'Set E2E_APP_ADMIN_USER + E2E_APP_ADMIN_PASS');
 
 		await loginAs(page, user, pass);
