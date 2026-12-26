@@ -4,6 +4,7 @@
    self-contained even in apps whose own CSS names them differently. */
 .lck-section__header { margin: 0 0 var(--lck-space-4, 16px); }
 .lck-section__sub { color: var(--color-text-maxcontrast, #6b6b6b); margin: var(--lck-space-1, 4px) 0 0; }
+.lck-callout .lck-section__sub { color: var(--lck-muted-on-tint, color-mix(in srgb, var(--color-text-maxcontrast) 55%, var(--color-main-text))); }
 .lck-form-row { margin: 0 0 var(--lck-space-4, 16px); }
 /* The transfer forms are wrap-flex containers at ≥1024 and column stacks
    below (.lck-form is app css). Direct children are flex items — and a
