@@ -36,7 +36,7 @@ OC.L10N.register(
 	"Applying import" : "Import wordt toegepast",
 	"At least 12 characters. Without this passphrase the file cannot be restored — store it safely." : "Minstens 12 tekens. Zonder deze wachtwoordzin kan het bestand niet worden hersteld — bewaar het veilig.",
 	"Back" : "Terug",
-	"Back to %s" : "Terug naar Nextcloud",
+	"Back to %s" : "Terug naar %s",
 	"Background checks look stuck." : "Achtergrondcontroles lijken vast te zitten.",
 	"Background checks look stuck. Try “Check again”, or ask your host about Nextcloud cron." : "Achtergrondcontroles lijken vast te zitten. Probeer «Opnieuw controleren» of vraag uw host naar de Nextcloud-cron.",
 	"Background jobs" : "Achtergrondtaken",
