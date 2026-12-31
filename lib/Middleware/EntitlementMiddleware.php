@@ -9,6 +9,7 @@ use OCA\LogCheck\Controller\ApiController;
 use OCA\LogCheck\Controller\PageController;
 use OCA\LogCheck\Exception\ForbiddenException;
 use OCA\LogCheck\Service\AccessService;
+use OCA\LogCheck\Service\InstanceBrandService;
 use OCA\LogCheck\Support\AssetRegistrar;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
@@ -30,7 +31,13 @@ final class EntitlementMiddleware extends Middleware
 		private readonly IRequest $request,
 		private readonly LoggerInterface $logger,
 		private readonly IL10N $l10n,
+		private readonly ?InstanceBrandService $instanceBrand = null,
 	) {
+	}
+
+	private function brandName(): string
+	{
+		return $this->instanceBrand?->name() ?? InstanceBrandService::FALLBACK_NAME;
 	}
 
 	public function beforeController($controller, string $methodName): void
@@ -71,6 +78,8 @@ final class EntitlementMiddleware extends Middleware
 		AssetRegistrar::registerStyles();
 		$denied = new TemplateResponse('logcheck', 'access-denied', [
 			'homeUrl' => $this->urlGenerator->linkToRoute('files.view.index'),
+			'homeLabel' => $this->l10n->t('Back to %s', [$this->brandName()]),
+			'instanceName' => $this->brandName(),
 		], 'user');
 		// An authorization failure must not answer 200 — deny at HTTP level too.
 		$denied->setStatus(Http::STATUS_FORBIDDEN);

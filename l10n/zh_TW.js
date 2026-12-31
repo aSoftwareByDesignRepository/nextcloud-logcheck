@@ -36,7 +36,7 @@ OC.L10N.register(
 	"Applying import" : "正在應用匯入",
 	"At least 12 characters. Without this passphrase the file cannot be restored — store it safely." : "至少 12 個字元。沒有此口令檔案將無法恢復——請妥善保管。",
 	"Back" : "返回",
-	"Back to Nextcloud" : "返回 Nextcloud",
+	"Back to %s" : "返回 Nextcloud",
 	"Background checks look stuck." : "背景檢查疑似卡住。",
 	"Background checks look stuck. Try “Check again”, or ask your host about Nextcloud cron." : "背景檢查疑似卡住。請嘗試“重新檢查”，或向主機商詢問 Nextcloud 定時任務。",
 	"Background jobs" : "背景任務",

@@ -35,7 +35,7 @@
         "Applying import": "Application de l’import",
         "At least 12 characters. Without this passphrase the file cannot be restored — store it safely.": "Au moins 12 caractères. Sans cette phrase secrète, le fichier ne peut pas être restauré — conservez-la en lieu sûr.",
         "Back": "Retour",
-        "Back to Nextcloud": "Retour à Nextcloud",
+        "Back to %s": "Retour à Nextcloud",
         "Background checks look stuck.": "Les contrôles d’arrière-plan semblent bloqués.",
         "Background checks look stuck. Try “Check again”, or ask your host about Nextcloud cron.": "Les vérifications en arrière-plan semblent bloquées. Essayez « Vérifier à nouveau », ou demandez à votre hébergeur à propos du cron Nextcloud.",
         "Background jobs": "Tâches d’arrière-plan",

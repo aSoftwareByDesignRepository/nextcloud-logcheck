@@ -36,7 +36,7 @@ OC.L10N.register(
 	"Applying import" : "Aplicando importación",
 	"At least 12 characters. Without this passphrase the file cannot be restored — store it safely." : "Al menos 12 caracteres. Sin esta frase de contraseña el archivo no puede restaurarse — guárdela en lugar seguro.",
 	"Back" : "Atrás",
-	"Back to Nextcloud" : "Volver a Nextcloud",
+	"Back to %s" : "Volver a Nextcloud",
 	"Background checks look stuck." : "Las comprobaciones en segundo plano parecen bloqueadas.",
 	"Background checks look stuck. Try “Check again”, or ask your host about Nextcloud cron." : "Las comprobaciones en segundo plano parecen bloqueadas. Pruebe «Comprobar de nuevo» o consulte a su proveedor sobre el cron de Nextcloud.",
 	"Background jobs" : "Tareas en segundo plano",

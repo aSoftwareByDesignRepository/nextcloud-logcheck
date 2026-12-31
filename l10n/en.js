@@ -36,7 +36,7 @@ OC.L10N.register(
 	"Applying import" : "Applying import",
 	"At least 12 characters. Without this passphrase the file cannot be restored — store it safely." : "At least 12 characters. Without this passphrase the file cannot be restored — store it safely.",
 	"Back" : "Back",
-	"Back to Nextcloud" : "Back to Nextcloud",
+	"Back to %s" : "Back to %s",
 	"Background checks look stuck." : "Background checks look stuck.",
 	"Background checks look stuck. Try “Check again”, or ask your host about Nextcloud cron." : "Background checks look stuck. Try “Check again”, or ask your host about Nextcloud cron.",
 	"Background jobs" : "Background jobs",

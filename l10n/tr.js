@@ -36,7 +36,7 @@ OC.L10N.register(
 	"Applying import" : "İçe aktarma uygulanıyor",
 	"At least 12 characters. Without this passphrase the file cannot be restored — store it safely." : "En az 12 karakter. Bu parola olmadan dosya geri yüklenemez — güvenli saklayın.",
 	"Back" : "Geri",
-	"Back to Nextcloud" : "Nextcloud'a dön",
+	"Back to %s" : "Nextcloud'a dön",
 	"Background checks look stuck." : "Arka plan denetimleri takılmış görünüyor.",
 	"Background checks look stuck. Try “Check again”, or ask your host about Nextcloud cron." : "Arka plan denetimleri takılmış görünüyor. “Yeniden denetle”yi deneyin veya Nextcloud cron'u için barındırıcınıza sorun.",
 	"Background jobs" : "Arka plan işleri",
