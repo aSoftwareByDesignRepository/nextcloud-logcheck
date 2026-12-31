@@ -6,6 +6,8 @@
  * @var \OCP\IL10N $l
  */
 $homeUrl = (string)($_['homeUrl'] ?? '/');
+$instanceName = trim((string)($_['instanceName'] ?? '')) !== '' ? (string)$_['instanceName'] : 'Nextcloud';
+$homeLabel = (string)($_['homeLabel'] ?? $l->t('Back to %s', [$instanceName]));
 $clientHints = $_['clientHints'] ?? ['locale' => 'en-US', 'htmlLang' => 'en-US', 'timezone' => 'UTC'];
 $htmlLang = (string)($clientHints['htmlLang'] ?? 'en-US');
 ?>
@@ -29,7 +31,7 @@ $htmlLang = (string)($clientHints['htmlLang'] ?? 'en-US');
 		<main id="lck-main-content" class="lck-main" tabindex="-1" aria-labelledby="lck-page-title">
 			<section class="lck-callout lck-callout--warning" role="alert">
 				<p><?php p($l->t('Only Nextcloud admins and HealthCheck app admins can use this app.')); ?></p>
-				<p><a class="lck-btn lck-btn--primary" href="<?php p($homeUrl); ?>"><?php p($l->t('Back to Nextcloud')); ?></a></p>
+				<p><a class="lck-btn lck-btn--primary" href="<?php p($homeUrl); ?>"><?php p($homeLabel); ?></a></p>
 			</section>
 		</main>
 	</div>

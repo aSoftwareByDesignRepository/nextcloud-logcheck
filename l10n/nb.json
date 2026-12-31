@@ -35,7 +35,7 @@
         "Applying import": "Bruker import",
         "At least 12 characters. Without this passphrase the file cannot be restored — store it safely.": "Minst 12 tegn. Uten denne passordfrasen kan ikke filen gjenopprettes — oppbevar den trygt.",
         "Back": "Tilbake",
-        "Back to Nextcloud": "Tilbake til Nextcloud",
+        "Back to %s": "Tilbake til Nextcloud",
         "Background checks look stuck.": "Bakgrunnssjekker ser ut til å henge.",
         "Background checks look stuck. Try “Check again”, or ask your host about Nextcloud cron.": "Bakgrunnssjekker ser ut til å ha stoppet. Prøv «Sjekk igjen», eller spør hosten om Nextcloud-cron.",
         "Background jobs": "Bakgrunnsjobber",

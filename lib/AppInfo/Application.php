@@ -19,6 +19,7 @@ use OCA\LogCheck\Repair\EnsureLogCheckSchema;
 use OCA\LogCheck\Repair\UninstallDropTables;
 use OCA\LogCheck\Support\SupportUsLinks;
 use OCA\LogCheck\Service\AccessService;
+use OCA\LogCheck\Service\InstanceBrandService;
 use OCA\LogCheck\Support\NavGate;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
@@ -42,6 +43,20 @@ class Application extends App implements IBootstrap
 	{
 		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
 			return new VerifyDeployedTree();
+		});
+		$context->registerService(InstanceBrandService::class, function ($c): InstanceBrandService {
+			return new InstanceBrandService($c->get(\OCP\IConfig::class));
+		});
+		$context->registerService(EntitlementMiddleware::class, function ($c): EntitlementMiddleware {
+			return new EntitlementMiddleware(
+				$c->get(\OCP\IUserSession::class),
+				$c->get(AccessService::class),
+				$c->get(\OCP\IURLGenerator::class),
+				$c->get(\OCP\IRequest::class),
+				$c->get(\Psr\Log\LoggerInterface::class),
+				$c->get(\OCP\IL10N::class),
+				$c->get(InstanceBrandService::class),
+			);
 		});
 		$context->registerMiddleware(EntitlementMiddleware::class);
 		$context->registerNotifierService(Notifier::class);

@@ -35,7 +35,7 @@
         "Applying import": "Tillämpar import",
         "At least 12 characters. Without this passphrase the file cannot be restored — store it safely.": "Minst 12 tecken. Utan den här lösenfrasen kan filen inte återställas — förvara den säkert.",
         "Back": "Tillbaka",
-        "Back to Nextcloud": "Tillbaka till Nextcloud",
+        "Back to %s": "Tillbaka till Nextcloud",
         "Background checks look stuck.": "Bakgrundskontroller verkar ha hängt sig.",
         "Background checks look stuck. Try “Check again”, or ask your host about Nextcloud cron.": "Bakgrundskontroller verkar ha fastnat. Prova «Kontrollera igen» eller fråga värden om Nextcloud-cron.",
         "Background jobs": "Bakgrundsjobb",
